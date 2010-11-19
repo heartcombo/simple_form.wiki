@@ -1,11 +1,13 @@
-Nested Models let you build forms that update an object and its associated objects all in one shot.
+Nested Models let you build forms that update an object and its associated objects all in one shot. 
+
+(note this is a work in progress!)
 
 ## Background
 
 To use nested models with simple_form, there are two rails features that you have to understand:  
 
-- accepts_nested_attributes_for - an activerecord method that goes in your model code - it lets you create and update parent and child objects in a single call
-- fields_for: a helper method that goes in your view code - it builds form fields for your nested models
+- `accepts_nested_attributes_for` - an active record method that goes in your model code - it lets you create and update parent and child objects in a single call
+- `fields_for` - a helper method that goes in your view code - it builds form fields for your nested models
 
 TBD - format this text and add some reference links 
 
@@ -13,20 +15,20 @@ TBD - format this text and add some reference links
 
 Let's take a simple example:
 
-class Machine < ActiveRecord::Base
-  has_many :parts
-  accepts_nested_attributes_for :parts
-end
-
-class Part < ActiveRecord::Base
-  # name:string
-  belongs_to :machine
-end
+    class Machine < ActiveRecord::Base
+      has_many :parts
+      accepts_nested_attributes_for :parts
+    end
+    
+    class Part < ActiveRecord::Base
+      # name:string
+      belongs_to :machine
+    end
 
 With these models, we can use simple_form to update the machine and its associated parts in a single form:
 
-<%= simple_form_for @machine do |m| %>
-  <%= simple_fields_for :parts do |p| %>
-    <%= p.input :name %>
-  <% end %>
-<% end %>
+    <%= simple_form_for @machine do |m| %>
+      <%= simple_fields_for :parts do |p| %>
+        <%= p.input :name %>
+      <% end %>
+    <% end %>

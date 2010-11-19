@@ -1,9 +1,9 @@
 Welcome to the simple_form wiki!
 
-## Simple_form resources
+## Getting Started
 
-RailsCasts produced a great simple_form video:
+RailsCasts produced a great introduction to simple_form:
 [[http://railscasts.com/episodes/234-simple-form]]
 
-The Readme has everything you need to get started with simple_form:
+Check out the Readme to get started with simple_form:
 [[https://github.com/plataformatec/simple_form]]

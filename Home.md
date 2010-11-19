@@ -1,4 +1,3 @@
-## Home
 Welcome to the simple_form wiki!
 
 ## Getting started with simple_form

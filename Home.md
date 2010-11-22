@@ -7,3 +7,10 @@ RailsCasts produced a great introduction to simple_form:
 
 Check out the Readme to get started with simple_form:
 [[https://github.com/plataformatec/simple_form]]
+
+Ask questions on the simple_form mailing list: 
+[[http://groups.google.com/group/plataformatec-simpleform]]
+
+Report bugs on the simple_form issue tracker: 
+[[https://github.com/plataformatec/simple_form/issues]]
+

@@ -28,7 +28,7 @@ Let's take a simple example:
 With these models, we can use simple_form to update the machine and its associated parts in a single form:
 
     <%= simple_form_for @machine do |m| %>
-      <%= simple_fields_for :parts do |p| %>
+      <%= m.simple_fields_for :parts do |p| %>
         <%= p.input :name %>
       <% end %>
     <% end %>

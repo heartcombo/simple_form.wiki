@@ -14,3 +14,5 @@ Ask questions on the simple_form mailing list:
 Report bugs on the simple_form issue tracker: 
 [[https://github.com/plataformatec/simple_form/issues]]
 
+Adding custom input components:
+

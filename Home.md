@@ -18,4 +18,4 @@ Report bugs on the simple_form issue tracker:
 
 * [[Adding-custom-input-components]]
 * [[CSS-for-simple_form]]
-* [[Nested-]]
+* [[Nested-Models]]

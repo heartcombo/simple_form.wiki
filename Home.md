@@ -14,5 +14,8 @@ Ask questions on the simple_form mailing list:
 Report bugs on the simple_form issue tracker: 
 [[https://github.com/plataformatec/simple_form/issues]]
 
-Adding custom input components: [[Adding-custom-input-components]]
+## Advanced Topics
 
+* [[Adding-custom-input-components]]
+* [[CSS-for-simple_form]]
+* [[Nested-]]

@@ -4,4 +4,4 @@ Some of this types would trigger client side validation. If you have problems wi
 
 <pre><code><%= simple_form_for(resource, :html => {:novalidate => true}) do |form| %></code></pre>
   
-Often and not very descriptive error in webkit browsers that prevents invalid form to be submitted is: _An invalid form control with name ____ is not focusable_.
+Often and not very descriptive error in webkit browsers that prevents invalid form to be submitted is: _An invalid form control with name FIELDNAME is not focusable_.

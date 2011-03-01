@@ -1,0 +1,11 @@
+HTML5 brings dozen of new input types (such as number, email, etc.) and attributes (such as required, min, max, step, etc.).
+SimpleForm would automatically add these attribute where appropriate.
+
+Some of this types would trigger client side validation. If you have problems with client side validation
+(because of browser inconsistent behavior or issues with javascript code that hide required fields) 
+you can turn off client validation with 'novalidate' attribute on form:
+
+<pre><code><%= simple_form_for(resource, :html => {:novalidate => true}) do |form| %></code></pre>
+  
+Often and not very descriptive error in webkit browsers that prevents invalid form to be submitted is:
+"An invalid form control with name ____ is not focusable".

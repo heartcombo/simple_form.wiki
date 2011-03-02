@@ -6,4 +6,4 @@ Some of this types would trigger client side validation. If you have problems wi
   
 Often and not very descriptive error in webkit browsers that prevents invalid form to be submitted is: _An invalid form control with name FIELDNAME is not focusable_.
 
-A further explanation of the required attributes behavior on HTML5 compatible browsers can be read in "Dive Into HTML5":http://diveintohtml5.org/forms.html#required . If you experience unexpected errors doing integration testing, make sure you either deactivate html5 validations, or fill in all the required fields.
+A further explanation of the required attributes behavior on HTML5 compatible browsers can be read in "Dive Into HTML5":http://diveintohtml5.org/forms.html#required . If you experience unexpected errors doing integration testing, as the one described in this "conversation":https://groups.google.com/d/topic/plataformatec-simpleform/Tmo7Hht9K94/discussion, make sure you either deactivate html5 validations, or fill in all the required fields.

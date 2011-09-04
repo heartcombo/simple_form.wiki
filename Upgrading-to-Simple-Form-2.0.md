@@ -2,8 +2,8 @@ _If you are seeing this page, it is likely that you are updating a Rails applica
 
 SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and powerful. The new syntax looks like this:
 
-    config.components :tag => :div, :class => :input,
-                      :error_class => :field_with_errors do |b|
+    config.wrappers :tag => :div, :class => :input,
+                    :error_class => :field_with_errors do |b|
       b.use :placeholder
       b.use :label_input
       b.use :hint,  :tag => :span, :class => :hint
@@ -26,8 +26,8 @@ Imagine your application using SimpleForm 1.x has the following configuration:
 
 It should be rewritten using the new syntax as follows (notice how the configuration values become options in the new syntax):
 
-    config.components :tag => :p, :class => :input,
-                      :error_class => :fieldWithErrors do |b|
+    config.wrappers :tag => :p, :class => :input,
+                     :error_class => :fieldWithErrors do |b|
       b.use :placeholder
       b.use :label_input
       b.use :hint,  :tag => :span, :class => :inputHint
@@ -35,3 +35,75 @@ It should be rewritten using the new syntax as follows (notice how the configura
     end
 
 You should also remove the following methods from your configuration file: `wrapper_tag=`, `wrapper_class=`, `wrapper_error_class=`, `error_tag=`, `error_class=`, `hint_tag=` and `hint_class=`.
+
+## Extra tricks
+
+The information above is all you need to upgrade to 2.0. However, if you want to learn some extra tricks, you can continue reading.
+
+### Custom wrappers
+
+The new syntax also allows custom wrappers:
+
+    config.wrappers do |b|
+      b.use :placeholder
+      b.use :label_input
+      b.use :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :tag => :span, :class => :hint
+        ba.use :error, :tag => :span, :class => :error
+      end
+    end
+
+You may optionally give a name to the custom wrappers: 
+
+    config.wrappers do |b|
+      b.use :placeholder
+      b.use :label_input
+      b.use :my_wrapper, :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :tag => :span, :class => :hint
+        ba.use :error, :tag => :span, :class => :error
+      end
+    end
+
+Given a name to a custom wrapper means that they can be customized on demand:
+
+    # Completely turns off the custom wrapper
+    f.input :name, :my_wrapper => false
+
+    # Configure the html
+    f.input :name, :my_wrapper_html => { :id => "special_id" }
+
+    # Configure the tag
+    f.input :name, :my_wrapper_tag => :p
+
+### Per form wrapper
+
+The new wrappers API also allows you define more than one wrapper and pick one to render a specific form. For instance, we could define two wrappers as follow:
+
+    # This is going to be the default
+    config.wrappers do |b|
+      b.use :placeholder
+      b.use :label_input
+      b.use :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :tag => :span, :class => :hint
+        ba.use :error, :tag => :span, :class => :error
+      end
+    end
+
+    # Let's define one without hint or errors
+    config.wrappers :small do |b|
+      b.use :placeholder
+      b.use :label_input
+    end
+
+Now, when invoking simple_form_for, we can pick which one to use:
+
+    simple_form_for @user, :wrapper => :small do |f|
+      f.input :name
+    end
+
+A wrapper can also be given to the input call:
+
+    simple_form_for @user do |f|
+      f.input :name, :wrapper => :small
+    end
+

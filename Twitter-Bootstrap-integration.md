@@ -1,6 +1,6 @@
 # Twitter Bootstrap integration
 
-Instructions for (probably half-baked) Twitter Bootstrap integration:
+Instructions for (probably half-baked) Twitter Bootstrap integration (SimpleForm 1.5):
 
 1) Create `libs/simple_form/contained_input_component.rb` with the following code:
 

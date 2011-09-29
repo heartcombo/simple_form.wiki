@@ -1,14 +1,16 @@
 # Twitter Bootstrap integration
 
-## Disclaimer
+## Disclaimer - SimpleForm 2.0
 
 We are working on the Twitter Bootstrap integration on the master branch. You can see an example application here: [https://github.com/rafaelfranca/simple_form-bootstrap](https://github.com/rafaelfranca/simple_form-bootstrap)
 
 We would be very happy if you could use Simpleform master and open up issues for whatever you find!
 
-If you want to try another solution in the section below has a tutorial about integration with SimpleForm 1.5 made for our contributors.
+If you want to try another solution in the section below has a tutorial about integration with SimpleForm 1.5 made by our contributors.
 
-## How
+## Simple Form 1.5
+
+### How
 
 Instructions for (probably half-baked) Twitter Bootstrap integration (SimpleForm 1.5):
 

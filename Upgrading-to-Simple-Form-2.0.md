@@ -2,6 +2,7 @@ _If you are seeing this page, it is likely that you are updating a Rails applica
 
 SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and powerful. The new syntax looks like this:
 
+```ruby
     config.wrappers :tag => :div, :class => :input,
                     :error_class => :field_with_errors do |b|
       b.use :placeholder
@@ -9,6 +10,7 @@ SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and power
       b.use :hint,  :tag => :span, :class => :hint
       b.use :error, :tag => :span, :class => :error
     end
+```
 
 All the options given to `config.components` above are used to wrap all the components at once. Below follows an example on how to update to the new syntax.
 
@@ -16,6 +18,7 @@ All the options given to `config.components` above are used to wrap all the comp
 
 Imagine your application using SimpleForm 1.x has the following configuration:
 
+```ruby
     SimpleForm.setup do |config|
       config.components = [ :placeholder, :hint, :label_input, :error ]
       config.wrapper_tag = :p
@@ -23,9 +26,11 @@ Imagine your application using SimpleForm 1.x has the following configuration:
       config.hint_class  = :inputHint
       config.error_class = :inputError
     end
+```
 
 It should be rewritten using the new syntax as follows (notice how the configuration values become options in the new syntax):
 
+```ruby
     config.wrappers :tag => :p, :class => :input,
                      :error_class => :fieldWithErrors do |b|
       b.use :placeholder
@@ -33,6 +38,7 @@ It should be rewritten using the new syntax as follows (notice how the configura
       b.use :hint,  :tag => :span, :class => :inputHint
       b.use :error, :tag => :span, :class => :inputError
     end
+```
 
 You should also remove the following methods from your configuration file: `wrapper_tag=`, `wrapper_class=`, `wrapper_error_class=`, `error_tag=`, `error_class=`, `hint_tag=` and `hint_class=`.
 
@@ -44,6 +50,7 @@ The information above is all you need to upgrade to 2.0. However, if you want to
 
 The new syntax also allows custom wrappers:
 
+```ruby
     config.wrappers do |b|
       b.use :placeholder
       b.use :label_input
@@ -52,9 +59,11 @@ The new syntax also allows custom wrappers:
         ba.use :error, :tag => :span, :class => :error
       end
     end
+```
 
 You may optionally give a name to the custom wrappers: 
 
+```ruby
     config.wrappers do |b|
       b.use :placeholder
       b.use :label_input
@@ -63,9 +72,11 @@ You may optionally give a name to the custom wrappers:
         ba.use :error, :tag => :span, :class => :error
       end
     end
+```
 
 Given a name to a custom wrapper means that they can be customized on demand:
 
+```ruby
     # Completely turns off the custom wrapper
     f.input :name, :my_wrapper => false
 
@@ -74,11 +85,13 @@ Given a name to a custom wrapper means that they can be customized on demand:
 
     # Configure the tag
     f.input :name, :my_wrapper_tag => :p
+```
 
 ### Per form wrapper
 
 The new wrappers API also allows you define more than one wrapper and pick one to render a specific form. For instance, we could define two wrappers as follow:
 
+```ruby
     # This is going to be the default
     config.wrappers do |b|
       b.use :placeholder
@@ -94,16 +107,21 @@ The new wrappers API also allows you define more than one wrapper and pick one t
       b.use :placeholder
       b.use :label_input
     end
+```
 
 Now, when invoking simple_form_for, we can pick which one to use:
 
+```ruby
     simple_form_for @user, :wrapper => :small do |f|
       f.input :name
     end
+```
 
 A wrapper can also be given to the input call:
 
+```ruby
     simple_form_for @user do |f|
       f.input :name, :wrapper => :small
     end
+```
 

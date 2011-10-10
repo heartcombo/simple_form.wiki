@@ -4,7 +4,9 @@ In my case I wanted to show a preview of an uploaded file below the file input. 
 
 Your first step is to modify the simple_form initialiser setting config.components to call your custom component:
 
-`config.components = [ :placeholder, :label, :hint, :input, :preview, :error ]`
+```ruby
+config.components = [ :placeholder, :label, :hint, :input, :preview, :error ]
+```
 
 You'll find a commented out version of this config option at the top of the file in `/config/initializers/simple_form.rb`.
 
@@ -12,14 +14,17 @@ As you can see I've added a component called **preview** that will show after th
 
 The next step is to require a file that we're going to store in your `/lib` folder that will deal with displaying your custom component. Put it right at the end of the same file `/config/initializers/simple_form.rb`.
 
+```ruby
     SimpleForm.setup do |config|
       config.components = [ :placeholder, :label, :hint, :input, :preview, :error ]
     end
     
     require 'simple_form/preview_component.rb'
+```
 
 Ok now simply make a folder in your `/lib` folder called **simple_form** and make a new file in there called **preview_component.rb**. Here is the contents of my preview_component.rb file:
 
+```ruby
     module SimpleForm 
       module Components 
         module Preview 
@@ -36,6 +41,7 @@ Ok now simply make a folder in your `/lib` folder called **simple_form** and mak
         end 
       end 
     end
+```
 
 In this file we're essentially opening `SimpleForm::Inputs::Base` and including `SimpleForm::Components::Preview`. This module contains a method **preview** that first checks if the input we're dealing with is a **file** input, and if so, adds the preview image.
 

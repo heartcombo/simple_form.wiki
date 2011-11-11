@@ -14,7 +14,7 @@ If you want to try another solution in the section below has a tutorial about in
 
 Instructions for (probably half-baked) Twitter Bootstrap integration (SimpleForm 1.5):
 
-1) Create `libs/simple_form/contained_input_component.rb` with the following code:
+1) Create `lib/simple_form/contained_input_component.rb` with the following code:
 
     module SimpleForm 
       module Components 

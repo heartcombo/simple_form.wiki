@@ -38,3 +38,8 @@ Define config.form_class with the following :
     end
 
 4) Make sure your two core_ext files are properly included in your application, either by adding lib/core_ext to the load_path, or by including them manually.
+
+* Putting the files in `autoload_path` in `config/application.rb` does not work as it tries to load the extensions to the class before the class has been loaded.
+* Adding the following lines at the end of the `config/initializers/simple_form.rb` workeds:
+  * `require Rails.root.join("lib/core_ext/simple_form/inputs/string_input")`
+  * `require Rails.root.join("lib/core_ext/simple_form/inputs/password_input")`

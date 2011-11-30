@@ -6,7 +6,7 @@
 
 Instructions for (probably half-baked) Foundation integration (SimpleForm 1.5):
 
-1) Edit `config/initializers.rb` at line 59:
+1) Edit `config/initializers/simple_form.rb` at line 59:
 
     # You can define the class to use on all forms. Default is simple_form.
     # config.form_class = :simple_form

@@ -14,6 +14,27 @@ SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and power
 
 All the options given to `config.components` above are used to wrap all the components at once. Below follows an example on how to update to the new syntax.
 
+Also, now SimpleForm generate the CSS form classes as Rails does, adding the action prefix to the object name. You have to update your CSS styles to fit the new form classes. For example:
+
+```erb
+<%= simple_form_for(@user) do |f| %>
+<% end %>
+```
+
+Will generate:
+
+```html
+<form class="simple_form new_user">
+</form>
+```
+
+Instead of:
+
+```html
+<form class="simple_form user">
+</form>
+```
+
 ## Example
 
 Imagine your application using SimpleForm 1.x has the following configuration:

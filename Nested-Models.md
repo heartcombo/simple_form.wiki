@@ -37,5 +37,9 @@ With these models, we can use simple_form to update the machine and its associat
     <% end %>
 ```
 
-In case of 1-1 relationship, e.g. if Machine has_one Color, accepts_nested_attributes_for must be called with color_id:
-accepts_nested_attributes_for :color_id (instead of :color)
+### In case of 1-1 relationship
+e.g. if `Machine has_one Color`, `accepts_nested_attributes_for` must be called with `color_id` instead of `:color`.
+
+```ruby
+accepts_nested_attributes_for :color_id
+```

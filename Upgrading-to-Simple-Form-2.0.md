@@ -6,8 +6,7 @@ SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and power
     config.wrappers :tag => :div, :class => :input,
                     :error_class => :field_with_errors do |b|
       # Configs
-      b.use :html5_inputs
-      b.use :browser_validation
+      b.use :html5
 
       # Extensions
       b.use :pattern
@@ -69,7 +68,7 @@ It should be rewritten using the new syntax as follows (notice how the configura
     end
 ```
 
-If you were using :pattern, :maxlength, :html5_input, :browser_validations or :required features, you should explicitly turn them on:
+If you were using :pattern, :maxlength, :html5 or :required features, you should explicitly turn them on:
 
 ```ruby
     config.wrappers :tag => :p, :class => :input,

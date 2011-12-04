@@ -15,6 +15,7 @@ TBD - format this text and add some reference links
 
 Let's take a simple example:
 
+```ruby
     class Machine < ActiveRecord::Base
       has_many :parts
       accepts_nested_attributes_for :parts
@@ -24,14 +25,17 @@ Let's take a simple example:
       # name:string
       belongs_to :machine
     end
+```
 
 With these models, we can use simple_form to update the machine and its associated parts in a single form:
 
+```erb
     <%= simple_form_for @machine do |m| %>
       <%= m.simple_fields_for :parts do |p| %>
         <%= p.input :name %>
       <% end %>
     <% end %>
+```
 
 In case of 1-1 relationship, e.g. if Machine has_one Color, accepts_nested_attributes_for must be called with color_id:
 accepts_nested_attributes_for :color_id (instead of :color)

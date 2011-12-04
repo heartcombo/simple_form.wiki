@@ -5,16 +5,24 @@ SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and power
 ```ruby
     config.wrappers :tag => :div, :class => :input,
                     :error_class => :field_with_errors do |b|
+      # Configs
+      b.use :html5_inputs
+      b.use :browser_validation
+
+      # Extensions
+      b.use :pattern
+      b.use :maxlength
       b.use :placeholder
+      b.use :required
+
+      # Inputs
       b.use :label_input
       b.use :hint,  :tag => :span, :class => :hint
       b.use :error, :tag => :span, :class => :error
     end
 ```
 
-All the options given to `config.components` above are used to wrap all the components at once. Below follows an example on how to update to the new syntax.
-
-Also, now SimpleForm generate the CSS form classes as Rails does, adding the action prefix to the object name. You have to update your CSS styles to fit the new form classes. For example:
+All the options given to `config.wrappers` above are used to create a div that will wrap all the components in the block. Also, now SimpleForm generate the CSS form classes as Rails does, adding the action prefix to the object name. You have to update your CSS styles to fit the new form classes. For example:
 
 ```erb
 <%= simple_form_for(@user) do |f| %>
@@ -55,6 +63,25 @@ It should be rewritten using the new syntax as follows (notice how the configura
     config.wrappers :tag => :p, :class => :input,
                      :error_class => :fieldWithErrors do |b|
       b.use :placeholder
+      b.use :label_input
+      b.use :hint,  :tag => :span, :class => :inputHint
+      b.use :error, :tag => :span, :class => :inputError
+    end
+```
+
+If you were using :pattern, :maxlength, :html5_input, :browser_validations or :required features, you should explicitly turn them on:
+
+```ruby
+    config.wrappers :tag => :p, :class => :input,
+                     :error_class => :fieldWithErrors do |b|
+      b.use :html5
+      b.use :browser_validations
+
+      b.use :maxlength
+      b.use :placeholder
+      b.use :required
+      b.use :pattern
+
       b.use :label_input
       b.use :hint,  :tag => :span, :class => :inputHint
       b.use :error, :tag => :span, :class => :inputError
@@ -146,3 +173,20 @@ A wrapper can also be given to the input call:
     end
 ```
 
+### Optional elements
+
+SimpleForm also allows you to use optional elements. For instance, let's suppose you want to use hints or placeholders, but you don't want them to be generated automatically. You can set their default values to false:
+
+```ruby
+    # This is going to be the default
+    config.wrappers :placeholder => false, :hint => false do |b|
+      b.use :placeholder
+      b.use :label_input
+      b.use :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :tag => :span, :class => :hint
+        ba.use :error, :tag => :span, :class => :error
+      end
+    end
+```
+
+By setting it to false, a hint will only be generated when `:hint => true` is explicitly used. The same for placeholder.

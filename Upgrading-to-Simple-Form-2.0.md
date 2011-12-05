@@ -5,14 +5,12 @@ SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and power
 ```ruby
     config.wrappers :tag => :div, :class => :input,
                     :error_class => :field_with_errors do |b|
-      # Configs
-      b.use :html5
-
       # Extensions
+      b.use :html5
       b.use :pattern
       b.use :maxlength
       b.use :placeholder
-      b.use :required
+      b.use :readonly
 
       # Inputs
       b.use :label_input
@@ -74,11 +72,9 @@ If you were using :pattern, :maxlength, :html5 or :required features, you should
     config.wrappers :tag => :p, :class => :input,
                      :error_class => :fieldWithErrors do |b|
       b.use :html5
-      b.use :browser_validations
-
       b.use :maxlength
       b.use :placeholder
-      b.use :required
+      b.use :readonly
       b.use :pattern
 
       b.use :label_input

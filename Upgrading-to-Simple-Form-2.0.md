@@ -1,25 +1,27 @@
-_If you are seeing this page, it is likely that you are updating a Rails application to SimpleForm 2.0. But don't fear, upgrading takes no more than 2 minutes and just requires you to update your configuration file (usually at `config/initializers/simple_form.rb`). Keep reading for more information._
+_If you are seeing this page, it is likely that you are updating a Rails application to SimpleForm 2.0. But don't fear, upgrading takes just a couple minutes. In this page, we will detail the three areas you will need to change in order to be SimpleForm 2.0 ready._
 
-SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and powerful. The new syntax looks like this:
+## 1) Translations
 
-```ruby
-    config.wrappers :tag => :div, :class => :input,
-                    :error_class => :field_with_errors do |b|
-      # Extensions
-      b.use :html5
-      b.use :pattern
-      b.use :maxlength
-      b.use :placeholder
-      b.use :readonly
+SimpleForm 2.0 fixed a long standing issue of default translations. For example, in previous versions if you wanted to provide a default hint or label for title, you could do:
 
-      # Inputs
-      b.use :label_input
-      b.use :hint,  :tag => :span, :class => :hint
-      b.use :error, :tag => :span, :class => :error
-    end
-```
+    en:
+      simple_form:
+        label:
+          age: Idade
 
-All the options given to `config.wrappers` above are used to create a div that will wrap all the components in the block. Also, now SimpleForm generate the CSS form classes as Rails does, adding the action prefix to the object name. You have to update your CSS styles to fit the new form classes. For example:
+This caused conflicts in some cases and was changed in SimpleForm 2.0:
+
+    en:
+      simple_form:
+        label:
+          defaults:
+            age: Idade
+
+Fixing this in your locale files is very easy, just check if you have an attribute name directly under a `simple_form.label`, `simple_form.hint` and `simple_form.placeholder` and move them under the defaults key.
+
+## 2) Default form class
+
+Also, now SimpleForm generate the CSS form classes as Rails does, adding the action prefix to the object name. You have to update your CSS styles to fit the new form classes. For example:
 
 ```erb
 <%= simple_form_for(@user) do |f| %>
@@ -40,7 +42,28 @@ Instead of:
 </form>
 ```
 
-## Example
+## 3) The new wrappers API
+
+SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and powerful. The new syntax looks like this:
+
+```ruby
+    config.wrappers :tag => :div, :class => :input,
+                    :error_class => :field_with_errors do |b|
+      # Extensions
+      b.use :html5
+      b.use :pattern
+      b.use :maxlength
+      b.use :placeholder
+      b.use :readonly
+
+      # Inputs
+      b.use :label_input
+      b.use :hint,  :tag => :span, :class => :hint
+      b.use :error, :tag => :span, :class => :error
+    end
+```
+
+All the options given to `config.wrappers` above are used to create a div that will wrap all the components in the block.
 
 Imagine your application using SimpleForm 1.x has the following configuration:
 
@@ -66,7 +89,7 @@ It should be rewritten using the new syntax as follows (notice how the configura
     end
 ```
 
-If you were using :pattern, :maxlength, :html5 or :required features, you should explicitly turn them on:
+If you were using :pattern, :maxlength, :placeholder or :html5 features, you should explicitly turn them on:
 
 ```ruby
     config.wrappers :tag => :p, :class => :input,
@@ -83,7 +106,7 @@ If you were using :pattern, :maxlength, :html5 or :required features, you should
     end
 ```
 
-You should also remove the following methods from your configuration file: `wrapper_tag=`, `wrapper_class=`, `wrapper_error_class=`, `error_tag=`, `error_class=`, `hint_tag=` and `hint_class=`.
+You should also remove the following methods from your configuration file: `wrapper_tag=`, `wrapper_class=`, `wrapper_error_class=`, `error_tag=`, `error_class=`, `hint_tag=`, `hint_class=`, `components=` and `html5=`. All those methods are deprecated now as they are built-in in the wrappers DSL.
 
 ## Extra tricks
 

@@ -43,3 +43,5 @@ Define config.form_class with the following :
 * Adding the following lines at the end of the `config/initializers/simple_form.rb` workeds:
   * `require Rails.root.join("lib/core_ext/simple_form/inputs/string_input")`
   * `require Rails.root.join("lib/core_ext/simple_form/inputs/password_input")`
+* Adding the following line at the end of the above file, will load every customization for simple_form:
+  `Dir[Rails.root.join("lib/core_ext/simple_form/**/*.rb")].each { |f| require f }`

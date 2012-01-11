@@ -51,7 +51,7 @@ SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and power
                     :error_class => :field_with_errors do |b|
       # Extensions
       b.use :html5
-      b.use :pattern
+      b.optional :pattern
       b.use :maxlength
       b.use :placeholder
       b.use :readonly

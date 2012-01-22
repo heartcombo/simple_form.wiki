@@ -4,6 +4,9 @@
 
 We are working on the Twitter Bootstrap integration on the master branch. You can see an example application here: [https://github.com/rafaelfranca/simple_form-bootstrap](https://github.com/rafaelfranca/simple_form-bootstrap)
 
+Bootstrap 2.0 compatible example can be found here:
+[https://github.com/petejkim/simple_form-bootstrap-2.0](https://github.com/petejkim/simple_form-bootstrap-2.0)
+
 We would be very happy if you could use Simpleform master and open up issues for whatever you find!
 
 If you want to try another solution in the section below has a tutorial about integration with SimpleForm 1.5 made by our contributors.

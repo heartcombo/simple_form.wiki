@@ -197,10 +197,20 @@ A wrapper can also be given to the input call:
 
 ### Optional elements
 
-SimpleForm also allows you to use optional elements. For instance, let's suppose you want to use hints or placeholders, but you don't want them to be generated automatically. You can set their default values to false:
+SimpleForm also allows you to use optional elements. For instance, let's suppose you want to use hints or placeholders, but you don't want them to be generated automatically. You can setup them as optional like this:
 
 ```ruby
     # This is going to be the default
+    config.wrappers do |b|
+      b.optional :placeholder
+      b.use :label_input
+      b.use :tag => :div, :class => "separator" do |ba|
+        ba.optional :hint,  :tag => :span, :class => :hint
+        ba.use :error, :tag => :span, :class => :error
+      end
+    end
+
+    # It can also be written as (although the :optional method is preferred):
     config.wrappers :placeholder => false, :hint => false do |b|
       b.use :placeholder
       b.use :label_input
@@ -211,4 +221,4 @@ SimpleForm also allows you to use optional elements. For instance, let's suppose
     end
 ```
 
-By setting it to false, a hint will only be generated when `:hint => true` is explicitly used. The same for placeholder.
+By using optional (or setting them to false), a hint will only be generated when `:hint => true` is explicitly used. The same for placeholder.

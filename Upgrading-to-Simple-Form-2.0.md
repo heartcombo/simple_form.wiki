@@ -1,23 +1,25 @@
 _If you are seeing this page, it is likely that you are updating a Rails application to SimpleForm 2.0. But don't fear, upgrading takes just a couple minutes. In this page, we will detail the three areas you will need to change in order to be SimpleForm 2.0 ready._
 
+**Make sure to checkout the [CHANGELOG](https://github.com/plataformatec/simple_form/blob/master/CHANGELOG.md) for more info on new available configs and other deprecations and bug fixes.**
+
 ## 1) Translations
 
 SimpleForm 2.0 fixed a long standing issue of default translations. For example, in previous versions if you wanted to provide a default hint or label for title, you could do:
 
     en:
       simple_form:
-        label:
+        labels:
           age: Idade
 
 This caused conflicts in some cases and was changed in SimpleForm 2.0:
 
     en:
       simple_form:
-        label:
+        labels:
           defaults:
             age: Idade
 
-Fixing this in your locale files is very easy, just check if you have an attribute name directly under a `simple_form.label`, `simple_form.hint` and `simple_form.placeholder` and move them under the defaults key.
+Fixing this in your locale files is very easy, just check if you have an attribute name directly under a `simple_form.labels`, `simple_form.hints` and `simple_form.placeholders` and move them under the defaults key.
 
 ## 2) Default form class
 
@@ -28,7 +30,7 @@ Also, now SimpleForm generate the CSS form classes as Rails does, adding the act
 <% end %>
 ```
 
-Will generate:
+Given `@user` is not yet persisted, it will generate:
 
 ```html
 <form class="simple_form new_user">
@@ -41,6 +43,8 @@ Instead of:
 <form class="simple_form user">
 </form>
 ```
+
+A persisted `@user` object would add the `edit_user` class instead, the same way Rails does.
 
 ## 3) The new wrappers API
 
@@ -83,8 +87,8 @@ It should be rewritten using the new syntax as follows (notice how the configura
     config.wrappers :tag => :p, :class => :input,
                      :error_class => :fieldWithErrors do |b|
       b.use :placeholder
-      b.use :label_input
       b.use :hint,  :tag => :span, :class => :inputHint
+      b.use :label_input
       b.use :error, :tag => :span, :class => :inputError
     end
 ```

@@ -77,5 +77,6 @@ Then, use it in your form:
   <%= f.input :image, :as => :image_preview, :input_html => {:preview_size => :thumb} %>
 <% end %>
 ```
-happy coding! ;)
-https://github.com/apeacox
+*Update 02/14/2012*: You might want to check out [this gem](https://github.com/apeacox/simple_form_fancy_uploads) for your projects:
+
+[Andrea Pavoni](https://github.com/apeacox)

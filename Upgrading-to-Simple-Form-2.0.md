@@ -62,8 +62,8 @@ SimpleForm 2.0 ships with a new wrappers syntax which is more flexible and power
 
       # Inputs
       b.use :label_input
-      b.use :hint,  :tag => :span, :class => :hint
-      b.use :error, :tag => :span, :class => :error
+      b.use :hint,  :wrap_with => { :tag => :span, :class => :hint }
+      b.use :error, :wrap_with => { :tag => :span, :class => :error }
     end
 ```
 
@@ -87,9 +87,9 @@ It should be rewritten using the new syntax as follows (notice how the configura
     config.wrappers :tag => :p, :class => :input,
                      :error_class => :fieldWithErrors do |b|
       b.use :placeholder
-      b.use :hint,  :tag => :span, :class => :inputHint
+      b.use :hint,  :wrap_with => { :tag => :span, :class => :inputHint }
       b.use :label_input
-      b.use :error, :tag => :span, :class => :inputError
+      b.use :error, :wrap_with => { :tag => :span, :class => :inputError }
     end
 ```
 
@@ -105,8 +105,8 @@ If you were using :pattern, :maxlength, :placeholder or :html5 features, you sho
       b.use :pattern
 
       b.use :label_input
-      b.use :hint,  :tag => :span, :class => :inputHint
-      b.use :error, :tag => :span, :class => :inputError
+      b.use :hint,  :wrap_with => { :tag => :span, :class => :inputHint }
+      b.use :error, :wrap_with => { :tag => :span, :class => :inputError }
     end
 ```
 
@@ -124,9 +124,9 @@ The new syntax also allows custom wrappers:
     config.wrappers do |b|
       b.use :placeholder
       b.use :label_input
-      b.use :tag => :div, :class => "separator" do |ba|
-        ba.use :hint,  :tag => :span, :class => :hint
-        ba.use :error, :tag => :span, :class => :error
+      b.wrapper :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :wrap_with => { :tag => :span, :class => :hint }
+        ba.use :error, :wrap_with => { :tag => :span, :class => :error }
       end
     end
 ```
@@ -137,9 +137,9 @@ You may optionally give a name to the custom wrappers:
     config.wrappers do |b|
       b.use :placeholder
       b.use :label_input
-      b.use :my_wrapper, :tag => :div, :class => "separator" do |ba|
-        ba.use :hint,  :tag => :span, :class => :hint
-        ba.use :error, :tag => :span, :class => :error
+      b.wrapper :my_wrapper, :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :wrap_with => { :tag => :span, :class => :hint }
+        ba.use :error, :wrap_with => { :tag => :span, :class => :error }
       end
     end
 ```
@@ -166,9 +166,9 @@ The new wrappers API also allows you define more than one wrapper and pick one t
     config.wrappers do |b|
       b.use :placeholder
       b.use :label_input
-      b.use :tag => :div, :class => "separator" do |ba|
-        ba.use :hint,  :tag => :span, :class => :hint
-        ba.use :error, :tag => :span, :class => :error
+      b.wrapper :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :wrap_with => { :tag => :span, :class => :hint }
+        ba.use :error, :wrap_with => { :tag => :span, :class => :error }
       end
     end
 
@@ -204,9 +204,9 @@ SimpleForm also allows you to use optional elements. For instance, let's suppose
     config.wrappers do |b|
       b.optional :placeholder
       b.use :label_input
-      b.use :tag => :div, :class => "separator" do |ba|
-        ba.optional :hint,  :tag => :span, :class => :hint
-        ba.use :error, :tag => :span, :class => :error
+      b.wrapper :tag => :div, :class => "separator" do |ba|
+        ba.optional :hint, :wrap_with => { :tag => :span, :class => :hint }
+        ba.use :error, :wrap_with => { :tag => :span, :class => :error }
       end
     end
 
@@ -214,9 +214,9 @@ SimpleForm also allows you to use optional elements. For instance, let's suppose
     config.wrappers :placeholder => false, :hint => false do |b|
       b.use :placeholder
       b.use :label_input
-      b.use :tag => :div, :class => "separator" do |ba|
-        ba.use :hint,  :tag => :span, :class => :hint
-        ba.use :error, :tag => :span, :class => :error
+      b.wrapper :tag => :div, :class => "separator" do |ba|
+        ba.use :hint,  :wrap_with => { :tag => :span, :class => :hint }
+        ba.use :error, :wrap_with => { :tag => :span, :class => :error }
       end
     end
 ```

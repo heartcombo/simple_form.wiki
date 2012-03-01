@@ -45,13 +45,13 @@ accepts_nested_attributes_for :color_id
 ```
 
 ### Example for key-value associations
-You can access the object in question by calling nested_form.object
+To fill the label of the value field with the key attribute and give it an ID so we can grab it with Capybara, we can access the object in question by calling nested_form.object
 
 ```erb
     <%= simple_form_for @user do |m| %>
       <%= f.simple_fields_for :custom_fields do |c| %>
-        <%= c.input :field_name, as: :hidden %>
-        <%= c.input :field_value, label: c.object.field_name, input_html: { :id => c.object.field_name } %>
+        <%= c.input :field_key, as: :hidden %>
+        <%= c.input :field_value, label: c.object.field_key, input_html: { :id => c.object.field_key } %>
       <% end %>
     <% end %>
 ```

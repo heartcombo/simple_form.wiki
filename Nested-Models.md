@@ -51,7 +51,7 @@ To fill the label of the value field with the key attribute and give it an ID so
     <%= simple_form_for @user do |m| %>
       <%= f.simple_fields_for :custom_fields do |c| %>
         <%= c.input :field_key, as: :hidden %>
-        <%= c.input :field_value, label: c.object.field_key, input_html: { :id => c.object.field_key } %>
+        <%= c.input :field_value, label: c.object.field_key, input_html: { id: c.object.field_key } %>
       <% end %>
     <% end %>
 ```

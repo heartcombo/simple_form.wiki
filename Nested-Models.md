@@ -43,3 +43,15 @@ e.g. if `Machine has_one Color`, `accepts_nested_attributes_for` must be called 
 ```ruby
 accepts_nested_attributes_for :color_id
 ```
+
+### Example for key-value associations
+You can access the object in question by calling nested_form.object
+
+```erb
+    <%= simple_form_for @user do |m| %>
+      <%= f.simple_fields_for :custom_fields do |c| %>
+        <%= c.input :field_name, as: :hidden %>
+        <%= c.input :field_value, label: c.object.field_name, input_html: { :id => c.object.field_name } %>
+      <% end %>
+    <% end %>
+```

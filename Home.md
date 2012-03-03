@@ -4,6 +4,9 @@ Welcome to the simple_form wiki!
 
 RailsCasts produced a great introduction to simple_form:
 [[http://railscasts.com/episodes/234-simple-form]]
+It was recently revised as:
+[[http://railscasts.com/episodes/234-simple-form-revised]]
+You will need a Railscasts Pro subscription for revised screencasts though.
 
 Check out the Readme to get started with simple_form:
 [[https://github.com/plataformatec/simple_form]] (or in a friendly navigable format: [[http://simple-form.plataformatec.com.br]])

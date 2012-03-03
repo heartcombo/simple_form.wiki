@@ -11,12 +11,18 @@ Finally, if you're using Twitter Bootstrap and the Bootstrap extensions to Simpl
 rails generate simple_form:install --bootstrap
 ), when you generate Devise views (rails generate devise:views), Devise does not add the Bootstrap styles automatically. If you want horizontal forms, for example, you could add this line to app/config/initializers/simple_form.rb:
 
+````ruby
 config.form_class = 'simple_form form-horizontal'
+````
 
 Unfortunately, it seems that can't be overridden at the view level (in case you sometimes want vertical forms). The other option is to manually add the Bootstrap class to each Devise view, e.g. in app/views/devise/sessions/new.html.erb, change this line
 
+````ruby
 <%= simple_form_for(resource, :as => resource_name, :url => session_path(resource_name)) do |f| %>
+````
 
 to this:
 
+````ruby
 <%= simple_form_for(resource, :as => resource_name, :url => session_path(resource_name), :html => {:class => 'form-horizontal' }) do |f| %>
+````

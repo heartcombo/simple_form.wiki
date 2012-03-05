@@ -46,7 +46,7 @@ Adding the following to a new library, for example `/lib/extras/simple_form_exte
 
 will allow you to use:
 
-```ruby
+```erb
     <%= f.button :wrapped, :cancel => posts_path %>
 ```
 

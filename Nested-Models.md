@@ -18,12 +18,12 @@ Let's take a simple example:
 ```ruby
     class Machine < ActiveRecord::Base
       has_many :parts
+      accepts_nested_attributes_for :parts
     end
     
     class Part < ActiveRecord::Base
       # name:string
       belongs_to :machine
-      accepts_nested_attributes_for :machine
     end
 ```
 

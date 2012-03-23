@@ -2,6 +2,39 @@ You may find yourself wanting to add a custom component to the normally generate
 
 In my case I wanted to show a preview of an uploaded file below the file input. This would show when editing a record with an existing file, or when an error has occured with another part of the form when adding a new record but where a file has been uploaded against that record successfully. _See: [carrierwave](https://github.com/jnicklas/carrierwave) allows you to keep the file in a temporary cache in case of form validation problems on other fields._
 
+### SimpleForm 2.0
+First, create a subclass of `SimpleForm::Inputs::FileInput` under `app/inputs`:
+
+```
+# app/inputs/image_preview_input.rb
+class ImagePreviewInput < SimpleForm::Inputs::FileInput
+  def input
+    # :preview_version is a custom attribute from :input_html hash, so you can pick custom sizes
+    version = input_html_options.delete(:preview_version)
+    out = '' # the output string we're going to build
+    # check if there's an uploaded file (eg: edit mode or form not saved)
+    if object.send("#{attribute_name}?")
+      # append preview image to output
+      out << template.image_tag(object.send(attribute_name).tap {|o| break o.send(version) if version}.send('url'))
+    end
+    # append file input. it will work accordingly with your simple_form wrappers
+    (out << @builder.file_field(attribute_name, input_html_options)).html_safe
+  end
+end
+```
+
+Then, use it in your form:
+```
+<%= simple_form_for @some_model do |f| %>
+  <!-- we specify the new custom input, and we'll use the 'thumb' version of the carrierwave upload -->
+  <%= f.input :image, :as => :image_preview, :input_html => {:preview_size => :thumb} %>
+<% end %>
+```
+
+If you need a better upload input specifically, you might want to check out the [fancy uploads gem](https://github.com/apeacox/simple_form_fancy_uploads).
+
+### SimpleForm 1.x
+
 Your first step is to modify the simple_form initialiser setting config.components to call your custom component:
 
 ```ruby
@@ -48,35 +81,3 @@ In this file we're essentially opening `SimpleForm::Inputs::Base` and including 
 You have access to `template` which allows you to use view helpers, `object` which is the overall record object, and `attribute_name` which is the name of the attribute currently being dealt with. There are more variables and objects at your disposal, see: [`https://github.com/plataformatec/simple_form/blob/master/lib/simple_form/inputs/base.rb#L18`](https://github.com/plataformatec/simple_form/blob/master/lib/simple_form/inputs/base.rb#L18)
 
 Many thanks to Carlos Antonio da Silva who provided me with most of this information to get me started.
-
-### Update for simple_form 2.0.0.rc
-With the new version, things are simpler, just create a subclass of `SimpleForm::Inputs::FileInput` under `app/inputs`:
-
-```
-# app/inputs/image_preview_input.rb
-class ImagePreviewInput < SimpleForm::Inputs::FileInput
-  def input
-    # :preview_version is a custom attribute from :input_html hash, so you can pick custom sizes
-    version = input_html_options.delete(:preview_version)
-    out = '' # the output string we're going to build
-    # check if there's an uploaded file (eg: edit mode or form not saved)
-    if object.send("#{attribute_name}?")
-      # append preview image to output
-      out << template.image_tag(object.send(attribute_name).tap {|o| break o.send(version) if version}.send('url'))
-    end
-    # append file input. it will work accordingly with your simple_form wrappers
-    (out << @builder.file_field(attribute_name, input_html_options)).html_safe
-  end
-end
-```
-
-Then, use it in your form:
-```
-<%= simple_form_for @some_model do |f| %>
-  <!-- we specify the new custom input, and we'll use the 'thumb' version of the carrierwave upload -->
-  <%= f.input :image, :as => :image_preview, :input_html => {:preview_size => :thumb} %>
-<% end %>
-```
-*Update 02/14/2012*: You might want to check out [this gem](https://github.com/apeacox/simple_form_fancy_uploads) for your projects:
-
-[Andrea Pavoni](https://github.com/apeacox)

@@ -22,6 +22,7 @@ class ImagePreviewInput < SimpleForm::Inputs::FileInput
   end
 end
 ```
+Optionally, if you want to add a class to all instances of the custom input, you should add `input_html_classes.push 'class-name'`.
 
 Then, use it in your form:
 ```

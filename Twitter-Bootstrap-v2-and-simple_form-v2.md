@@ -53,11 +53,11 @@ will allow you to use:
 or if you prefer a cancel button, the `if` block could be
 
 ```erb
-if cancel = options.delete(:cancel)
-        submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + template.link_to(template.button_tag(I18n.t('simple_form.buttons.cancel'), :type => "button", :class => "btn"), cancel)
-      else
-        submit(*args, &block)
-      end
+    if cancel = options.delete(:cancel)
+      submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + template.link_to(template.button_tag(I18n.t('simple_form.buttons.cancel'), :type => "button", :class => "btn"), cancel)
+    else
+      submit(*args, &block)
+    end
 ```
 
 Don't forget to load your new library, I like to use the following way from config/application.rb :

@@ -22,7 +22,7 @@ That's now good for all except the submit buttons, I'm still not happy to define
 
 ## Buttons wrappers
 
-Adding the following to a new library, for example `/lib/extras/simple_form_extension.rb`:
+Adding the following to a new library, for example `/lib/extras/simple_form_extensions.rb`:
 
 ```ruby
 module WrappedButton

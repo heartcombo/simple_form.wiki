@@ -14,8 +14,8 @@ Most of the work can be done by generating your simple_form config with as descr
 I had to make a few extra tweaks to use the horizontal mode, that I prefer:
 
 ```ruby
-    config.label_class = 'control-label'
-    config.form_class = 'simple_form form-horizontal'
+config.label_class = 'control-label'
+config.form_class = 'simple_form form-horizontal'
 ```
 
 That's now good for all except the submit buttons, I'm still not happy to define the whole submit wrapper on each form, so let's make a button wrapper.
@@ -25,61 +25,61 @@ That's now good for all except the submit buttons, I'm still not happy to define
 Adding the following to a new library, for example `/lib/extras/simple_form_extension.rb`:
 
 ```ruby
-    module WrappedButton
-      def wrapped_button(*args, &block)
-        template.content_tag :div, :class => "form-actions" do
-          options = args.extract_options!
-          loading = self.object.new_record? ? I18n.t('simple_form.creating') : I18n.t('simple_form.updating')
-          options[:"data-loading-text"] = [loading, options[:"data-loading-text"]].compact
-          options[:class] = ['btn-primary', options[:class]].compact
-          args << options
-          if cancel = options.delete(:cancel)
-            submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + template.link_to(I18n.t('simple_form.buttons.cancel'), cancel)
-          else
-            submit(*args, &block)
-          end
-        end
+module WrappedButton
+  def wrapped_button(*args, &block)
+    template.content_tag :div, :class => "form-actions" do
+      options = args.extract_options!
+      loading = self.object.new_record? ? I18n.t('simple_form.creating') : I18n.t('simple_form.updating')
+      options[:"data-loading-text"] = [loading, options[:"data-loading-text"]].compact
+      options[:class] = ['btn-primary', options[:class]].compact
+      args << options
+      if cancel = options.delete(:cancel)
+        submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + template.link_to(I18n.t('simple_form.buttons.cancel'), cancel)
+      else
+        submit(*args, &block)
       end
     end
-    SimpleForm::FormBuilder.send :include, WrappedButton
+  end
+end
+SimpleForm::FormBuilder.send :include, WrappedButton
 ```
 
 will allow you to use:
 
 ```erb
-    <%= f.button :wrapped, :cancel => posts_path %>
+<%= f.button :wrapped, :cancel => posts_path %>
 ```
 
 or if you prefer a cancel button, the `if` block could be
 
 ```erb
-    if cancel = options.delete(:cancel)
-      submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + template.link_to(template.button_tag(I18n.t('simple_form.buttons.cancel'), :type => "button", :class => "btn"), cancel)
-    else
-      submit(*args, &block)
-    end
+if cancel = options.delete(:cancel)
+  submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + template.link_to(template.button_tag(I18n.t('simple_form.buttons.cancel'), :type => "button", :class => "btn"), cancel)
+else
+  submit(*args, &block)
+end
 ```
 
 Don't forget to load your new library, I like to use the following way from config/application.rb :
 ```ruby
-    config.autoload_paths += %W(#{config.root}/lib/extras)
+config.autoload_paths += %W(#{config.root}/lib/extras)
 ```
 And require it from `config/initializers/simple_form.rb`
 
 ```ruby
-    require 'simple_form_extensions'
+require 'simple_form_extensions'
 ```
 
 Last thing, add the new translations within `config/locales/simple_form.en.yml`
 
 ```yaml
-    en:
-      simple_form:
-        creating: "Creating..."
-        updating: 'Updating...'
-        buttons:
-          or: 'or'
-          cancel: 'cancel'
+en:
+  simple_form:
+    creating: "Creating..."
+    updating: 'Updating...'
+    buttons:
+      or: 'or'
+      cancel: 'cancel'
 ```
 
 Restart your app server and here we go, we now keep the really clean way to manage forms of simple_form with the beautiful design of Twitter Bootstrap.

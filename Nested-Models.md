@@ -44,6 +44,8 @@ e.g. if `Machine has_one Color`, `accepts_nested_attributes_for` must be called 
 accepts_nested_attributes_for :color_id
 ```
 
+If you have non-ActiveRecord models, then refer to [Use with ActiveModel compliant models](https://github.com/plataformatec/simple_form/wiki/Use-with-ActiveModel-compliant-models) page.
+
 ### Example for key-value associations
 To fill the label of the value field with the key attribute and give it an ID so we can grab it with Capybara, we can access the object in question by calling nested_form.object
 

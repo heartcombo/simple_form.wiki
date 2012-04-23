@@ -22,6 +22,7 @@ Report bugs on the simple_form issue tracker:
 * [[Adding-custom-input-components]]
 * [[CSS-for-simple_form]]
 * [[Nested-Models]]
+* [[Use-with-ActiveModel-compliant-models]]
 * [[HTML5-Attributes]]
 * [[Twitter-Bootstrap-v2-and-simple_form-v2]]
 * [[Simple-form-with-devise]]

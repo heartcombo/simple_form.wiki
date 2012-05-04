@@ -26,3 +26,4 @@ Report bugs on the simple_form issue tracker:
 * [[HTML5-Attributes]]
 * [[Twitter-Bootstrap-v2-and-simple_form-v2]]
 * [[Simple-form-with-devise]]
+* [[Custom-Wrappers]]

@@ -17,12 +17,12 @@ Here is some simple CSS to style your HTML forms...
       margin-left: 120px;
     }
     
-    div.boolean label, label.collection_radio {
+    div.boolean label, label.collection_radio_buttons {
       float: none;
       margin: 0;
     }
     
-    label.collection_radio {
+    label.collection_radio_buttons {
       margin-right: 10px;
       vertical-align: -2px;
       margin-left:   2px;
@@ -97,11 +97,11 @@ Or in SASS format:
     div.boolean, .simple_form input[type='submit']
       margin-left: 120px
     
-    div.boolean label, label.collection_radio
+    div.boolean label, label.collection_radio_buttons
       float: none
       margin: 0
     
-    label.collection_radio
+    label.collection_radio_buttons
       margin-right: 10px
       vertical-align: -2px
       margin-left:   2px

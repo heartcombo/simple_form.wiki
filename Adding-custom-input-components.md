@@ -28,7 +28,7 @@ Then, use it in your form:
 ```
 <%= simple_form_for @some_model do |f| %>
   <!-- we specify the new custom input, and we'll use the 'thumb' version of the carrierwave upload -->
-  <%= f.input :image, :as => :image_preview, :input_html => {:preview_size => :thumb} %>
+  <%= f.input :image, :as => :image_preview, :input_html => {:preview_version => :thumb} %>
 <% end %>
 ```
 

@@ -41,8 +41,8 @@ For 'new' action, build nested model from controller:
 
 ```ruby
   def new
-    @client = Client.new
-    @client.contract.build
+    @machine = Machine.new
+    @machine.parts.build
   end
 ```
 

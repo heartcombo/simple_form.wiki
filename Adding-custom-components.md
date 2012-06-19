@@ -9,7 +9,7 @@ The default components are:
 :error         # The error for the input
 ```
 
-A custom component might be interesting for you if you're views looks something like this:
+A custom component might be interesting for you if your views looks something like this:
 
 ```erb
 <%= simple_for_form @blog do |f| %>
@@ -48,7 +48,7 @@ Create an initializer file. e.g. config/initializers/simple_form/numbers_compone
 ```ruby
 module SimpleForm
   module Components
-    # Needs to be enabled in order to do automatic lookups.
+    # Needs to be enabled in order to do automatic lookups
     module Numbers
       # Name of the component method
       def number

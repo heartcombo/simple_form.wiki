@@ -20,6 +20,7 @@ Report bugs on the simple_form issue tracker:
 ## Advanced Topics
 
 * [[Adding-custom-input-components]]
+* [[Adding-custom-components]]
 * [[CSS-for-simple_form]]
 * [[Nested-Models]]
 * [[Use-with-ActiveModel-compliant-models]]

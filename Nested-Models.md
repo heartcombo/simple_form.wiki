@@ -6,7 +6,7 @@ Nested Models let you build forms that update an object and its associated objec
 
 To use nested models with simple_form, there are two rails features that you have to understand:  
 
-- `accepts_nested_attributes_for` - an active record method that goes in your model code - it lets you create and update parent and child objects in a single call
+- `accepts_nested_attributes_for` - an `ActiveRecord` class method that goes in your model code - it lets you create and update child objects through the associated parent. An in depth explanation is available in the `ActiveRecord` [documentation](http://api.rubyonrails.org/classes/ActiveRecord/NestedAttributes/ClassMethods.html).
 - `fields_for` - a helper method that goes in your view code - it builds form fields for your nested models
 
 TBD - format this text and add some reference links 

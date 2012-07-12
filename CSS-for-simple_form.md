@@ -5,6 +5,7 @@ Here is some simple CSS to style your HTML forms...
 
 .simple_form div.input {
   margin-bottom: 10px;
+  clear: both; /* Required for Webkit, but not for Gecko */
 }
 
 .simple_form label {
@@ -74,6 +75,7 @@ Or in SASS format:
 .simple_form
   div.input
     margin-bottom: 10px
+    clear: both
 
   label
     float: left

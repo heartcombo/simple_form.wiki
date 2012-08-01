@@ -57,7 +57,7 @@ end
   end
 ```
 
-```cscc
+```scss
 // style.css.scss
 .form-horizontal {
   div.checkbox.inline {

@@ -39,13 +39,11 @@ label.collection_radio_buttons {
   color: black;
   display: block;
   margin-left: 120px;
-  font-size: 12px;
 }
 
 .simple_form .hint {
   clear: left;
   margin-left: 120px;
-  font-size: 12px;
   color: #555;
   display: block;
   font-style: italic;
@@ -88,12 +86,10 @@ Or in SASS format:
     color: black
     display: block
     margin-left: 120px
-    font-size: 12px
 
   .hint
     clear: left
     margin-left: 120px
-    font-size: 12px
     color: #555
     display: block
     font-style: italic

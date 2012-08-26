@@ -8,8 +8,8 @@ If, like me, you had already generated the Devise views before installing Simple
 Also, if you just delete the locally-generated Devise views (app/views/devise), even if SimpleForm is installed, Devise will not use SimpleForm-styled views "in the background." You have to generate local Devise views even if you don't want to customize them.
 
 Finally, if you're using Twitter Bootstrap and the Bootstrap extensions to SimpleForm (
-rails generate simple_form:install --bootstrap
-), when you generate Devise views (rails generate devise:views), Devise does not add the Bootstrap styles automatically. If you want horizontal forms, for example, you could add this line to app/config/initializers/simple_form.rb:
+**rails generate simple_form:install --bootstrap**
+), when you generate Devise views (**rails generate devise:views**), Devise does not add the Bootstrap styles automatically. If you want horizontal forms, for example, you could add this line to app/config/initializers/simple_form.rb:
 
 ````ruby
 config.form_class = 'simple_form form-horizontal'

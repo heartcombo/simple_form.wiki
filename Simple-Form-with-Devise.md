@@ -1,9 +1,9 @@
 The following is a write-up by Mark Berry:
 
 
-A little clarification (I hope):  if SimpleForm is detected when you run rails generate devise:views, Devise will automatically generate the SimpleForm version of the Devise views. There is nothing to specify to get the SimpleForm version. (Tested with Devise 1.5.3 and SimpleForm 2.0.1.)
+A little clarification (I hope):  if SimpleForm is detected when you run **rails generate devise:views**, Devise will automatically generate the SimpleForm version of the Devise views. There is nothing to specify to get the SimpleForm version. (Tested with Devise 1.5.3 and SimpleForm 2.0.1.)
 
-If, like me, you had already generated the Devise views before installing SimpleForm, you'll need to re-generate the views after installing SimpleForm,
+If, like me, you had already generated the Devise views before installing SimpleForm, you'll need to re-generate the views after installing SimpleForm by running **rails generate devise:views**. If you would see few conflicts with files then you should just rewrite them.
 
 Also, if you just delete the locally-generated Devise views (app/views/devise), even if SimpleForm is installed, Devise will not use SimpleForm-styled views "in the background." You have to generate local Devise views even if you don't want to customize them.
 

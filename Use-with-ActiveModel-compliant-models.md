@@ -4,7 +4,7 @@
 (such as created using [ActiveAttr](https://github.com/cgriego/active_attr)).
 
 The only thing you have to keep in mind is to define `<attribute>_attributes=` setter for the nested models.
-This is only required for non-`ActiveRecord` models where `accept_nested_attributes_for` is used instead.
+This is only required for non-`ActiveRecord` models where `accepts_nested_attributes_for` is used instead.
 See the Rails' [`fields_for`](http://api.rubyonrails.org/classes/ActionView/Helpers/FormHelper.html#method-i-fields_for) for more information.
 
 It is also possible to "mix and match" different types of models (such as ActiveRecord and poor ActiveModel ones).

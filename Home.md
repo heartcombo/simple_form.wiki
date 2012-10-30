@@ -29,3 +29,4 @@ Report bugs on the simple_form issue tracker:
 * [[Simple-form-with-devise]]
 * [[Custom-Wrappers]]
 * [[Upgrading-to-Simple-Form-2.0]]
+* [[Creating-a-minimalist-form-(no-labels-just-placeholders)]]

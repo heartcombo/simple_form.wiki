@@ -1,4 +1,4 @@
-In some cases it can be needed to display only some subset of attributes, filtering out others. Usually this task is performed by putting some logic into view. But there is a better way: it is possible to pass a list of attributes, that will be displayed, to simple_form builder. This list can be set in controller, but to keep this example simple, here it will be set in the view:
+In some cases it can be needed to display only some subset of attributes, filtering out others. Usually this task is performed by putting some logic into view. But there is a better way: it is possible to pass a list of attributes to display to simple_form builder. This list can be set in controller, but to keep this example simple, here it will be set in the view:
 
 ```erb
 <%= filtered_form_for(@topic, display_only: [:name]) do |f| %>

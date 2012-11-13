@@ -83,3 +83,48 @@ en:
 ```
 
 Restart your app server and here we go, we now keep the really clean way to manage forms of simple_form with the beautiful design of Twitter Bootstrap.
+
+***
+
+## Optional:  Handling Bootstrap modal dialogs
+
+If you use the button wrapper inside a [Bootstrap modal dialog](http://twitter.github.com/bootstrap/javascript.html#modals), you will probably want the Cancel link to close the modal, not redirect to another location. In this case, use the following as your `/lib/extras/simple_form_extensions.rb`:
+
+```ruby
+module WrappedButton
+  def wrapped_button(*args, &block)
+    template.content_tag :div, :class => "form-actions" do
+      options = args.extract_options!
+      loading = self.object.new_record? ? I18n.t('simple_form.creating') : I18n.t('simple_form.updating')
+      options[:"data-loading-text"] = [loading, options[:"data-loading-text"]].compact
+      options[:class] = ['btn-primary', options[:class]].compact
+      args << options
+      if cancel = options.delete(:cancel)
+        if cancel == "close-modal"
+          submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + 
+            template.link_to(I18n.t('simple_form.buttons.cancel'), "#",
+                             { "data-dismiss" => "modal", "aria-hidden" => "true" })
+        else
+          submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + 
+            template.link_to(I18n.t('simple_form.buttons.cancel'), cancel)
+        end
+      else
+        submit(*args, &block)
+      end
+    end
+  end
+end
+SimpleForm::FormBuilder.send :include, WrappedButton
+```
+
+Use the wrapper as usual for normal forms:
+
+```erb
+<%= f.button :wrapped, :cancel => posts_path %>
+```
+
+However, when you want the Cancel link to close a modal, pass in `"close-modal"` (with quotation marks) as the `cancel` value:
+
+```erb
+<%= f.button :wrapped, :cancel => "close-modal" %>
+```

@@ -30,3 +30,6 @@ class DisplayInput < SimpleForm::Inputs::Base
   end
 end
 ```
+
+### Fake Input
+[Another Page](https://github.com/plataformatec/simple_form/wiki/Create-a-fake-input-that-does-NOT-read-attributes)

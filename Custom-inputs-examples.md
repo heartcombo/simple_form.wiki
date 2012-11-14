@@ -1,6 +1,6 @@
 ## Week Day Input
 
-In order to get an input with localised week days:
+In order to get an input with localized week days:
 
 ```
 # app/inputs/wday_input.rb 

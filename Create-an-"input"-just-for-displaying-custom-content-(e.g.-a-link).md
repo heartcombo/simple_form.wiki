@@ -5,7 +5,7 @@ Sometimes you might want to display some custom content (not the attribute value
 Some might want to use this:
 ```ruby
 = f.input :password do
-  link_to edit_my_password_path do
+  = link_to edit_my_password_path do
     Change Password
 ```
 But:

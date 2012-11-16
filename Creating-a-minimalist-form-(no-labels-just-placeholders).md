@@ -1,6 +1,6 @@
 Creating a minimalist form, that is a form without labels where the placeholder test contains the label text, is pretty straightforward.
 
-Add a simple_form_extentions.rb file to the lib folder and then put this inside:
+Add a simple_form_extensions.rb file to the lib folder and then put this inside:
 
 ```ruby
 def minimal_form_for(object, *args, &block)

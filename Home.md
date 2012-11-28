@@ -32,4 +32,4 @@ Report bugs on the simple_form issue tracker:
 * [[Upgrading-to-Simple-Form-2.0]]
 * [[Creating-a-minimalist-form-(no-labels-just-placeholders)]]
 * [[Custom-inputs-examples]]
-* [Advanced Validations and virtual attributes](https://gist.github.com/4163417)]]
+* [Advanced Validations and virtual attributes](https://gist.github.com/4163417)

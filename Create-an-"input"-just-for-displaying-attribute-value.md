@@ -16,8 +16,6 @@ Improve and UPDATE this page when necessary
 `app/inputs/display_input.rb`:
 ```ruby
 class DisplayInput < SimpleForm::Inputs::Base
-  disable :hint
-
   # This method usually returns input's html like <input ... />
   # but in this case it returns just a value of the attribute.
   def input

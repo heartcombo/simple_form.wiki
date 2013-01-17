@@ -29,5 +29,10 @@ class DisplayInput < SimpleForm::Inputs::Base
 end
 ```
 
+If you don't want label, use span instead:
+```ruby
+template.content_tag(:span, object.send(attribute_name))
+```
+
 ### Fake Input
 [Another Page](https://github.com/plataformatec/simple_form/wiki/Create-a-fake-input-that-does-NOT-read-attributes)

@@ -26,7 +26,7 @@ class CustomContentInput < SimpleForm::Inputs::Base
   # It's because simple_form automatically switch to BlockInput when you give a block, there is no way to override it
   def input
     # label code from https://github.com/plataformatec/simple_form/blob/master/lib/simple_form/components/labels.rb#28
-    template.label_tag(nil, input_options.delete(:content), label_html_options)
+        template.content_tag(:span, input_options.delete(:content))
   end
 
   def additional_classes

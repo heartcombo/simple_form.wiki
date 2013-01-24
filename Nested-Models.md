@@ -47,10 +47,10 @@ For 'new' action, build nested model from controller:
 ```
 
 ### In case of 1-1 relationship
-e.g. if `Machine has_one Color`, `accepts_nested_attributes_for` must be called with `color_id` instead of `:color`.
+e.g. if `Machine has_one Color`, `accepts_nested_attributes_for` must be called with `:color`.
 
 ```ruby
-accepts_nested_attributes_for :color_id
+accepts_nested_attributes_for :color
 ```
 
 If you have non-ActiveRecord models, then refer to [Use with ActiveModel compliant models](https://github.com/plataformatec/simple_form/wiki/Use-with-ActiveModel-compliant-models) page.

@@ -1,3 +1,5 @@
+# Twitter Bootstrap v2 and SimpleForm v2
+
 To better integrate [Twitter Bootstrap v2](https://github.com/twitter/bootstrap) with [simple_form  v2](https://github.com/plataformatec/simple_form) I use the following updates:
 
 The tweaks required takes 2 parts:
@@ -101,11 +103,11 @@ module WrappedButton
       args << options
       if cancel = options.delete(:cancel)
         if cancel == "close-modal"
-          submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + 
+          submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' +
             template.link_to(I18n.t('simple_form.buttons.cancel'), "#",
                              { "data-dismiss" => "modal", "aria-hidden" => "true" })
         else
-          submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' + 
+          submit(*args, &block) + ' ' + I18n.t('simple_form.buttons.or') + ' ' +
             template.link_to(I18n.t('simple_form.buttons.cancel'), cancel)
         end
       else

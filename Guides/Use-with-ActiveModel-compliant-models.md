@@ -14,7 +14,7 @@ For example:
 ```ruby
 class ReservationFee < ActiveRecord::Base
   attr_accessor :credit_card
-  
+
   # This is required by SimpleForm and Rails for non-ActiveRecord nested attributes
   def credit_card_attributes=(attributes)
     @credit_card = CreditCard.new(attributes)
@@ -30,4 +30,4 @@ class CreditCard
 end
 ```
 
-Provided that you have it, **SimpleForm** can be used to generate [nested models](https://github.com/plataformatec/simple_form/wiki/Nested-Models).
+Provided that you have it, **SimpleForm** can be used to generate [[Nested Models]].

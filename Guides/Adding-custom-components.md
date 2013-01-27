@@ -1,3 +1,5 @@
+# Adding custom components
+
 When you use custom wrappers, you might also be looking for a way to add custom components to your wrapper.
 The default components are:
 
@@ -56,7 +58,7 @@ module SimpleForm
           options[:number].to_s.html_safe if options[:number].present?
         end
       end
-      
+
       # Used when the number is optional
       def has_number?
         number.present?

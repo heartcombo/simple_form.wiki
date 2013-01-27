@@ -1,3 +1,5 @@
+# Create an input just for displaying custom content
+
 ### Purpose
 Sometimes you might want to display some custom content (not the attribute value)
 
@@ -13,7 +15,7 @@ But:
 * You still need custom styling (`margin-top` I think) to make the align look right
 
 ### Limitation
-Since simple form automatically switch to `BlockInput` when a block is given  
+Since simple form automatically switch to `BlockInput` when a block is given
 You need to capture the content you want to display first (`capture`/`content_for`/`provide`), then pass it into the options
 
 ### Code
@@ -46,7 +48,7 @@ end
 ```
 
 ### Please Improve The Code
-The code looks ugly but the generated markup looks fine  
-I use it rarely so I don't care much  
-If you can make the code look more beautuful please do update this page  
+The code looks ugly but the generated markup looks fine
+I use it rarely so I don't care much
+If you can make the code look more beautuful please do update this page
 Thanks in advance! :)

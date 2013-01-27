@@ -1,15 +1,17 @@
-Nested Models let you build forms that update an object and its associated objects all in one shot. 
+# Nested Models
+
+Nested Models let you build forms that update an object and its associated objects all in one shot.
 
 (note this is a work in progress!)
 
 ## Background
 
-To use nested models with simple_form, there are two rails features that you have to understand:  
+To use nested models with simple_form, there are two rails features that you have to understand:
 
 - `accepts_nested_attributes_for` - an `ActiveRecord` class method that goes in your model code - it lets you create and update child objects through the associated parent. An in depth explanation is available in the `ActiveRecord` [documentation](http://api.rubyonrails.org/classes/ActiveRecord/NestedAttributes/ClassMethods.html).
 - `fields_for` - a helper method that goes in your view code - it builds form fields for your nested models
 
-TBD - format this text and add some reference links 
+TBD - format this text and add some reference links
 
 ## An example
 
@@ -20,7 +22,7 @@ Let's take a simple example:
       has_many :parts
       accepts_nested_attributes_for :parts
     end
-    
+
     class Part < ActiveRecord::Base
       # name:string
       belongs_to :machine
@@ -53,7 +55,7 @@ e.g. if `Machine has_one Color`, `accepts_nested_attributes_for` must be called 
 accepts_nested_attributes_for :color
 ```
 
-If you have non-ActiveRecord models, then refer to [Use with ActiveModel compliant models](https://github.com/plataformatec/simple_form/wiki/Use-with-ActiveModel-compliant-models) page.
+If you have non-ActiveRecord models, then refer to [[Use with ActiveModel compliant models]] page.
 
 ### Example for key-value associations
 To fill the label of the value field with the key attribute and give it an ID so we can grab it with Capybara, we can access the object in question by calling nested_form.object

@@ -1,3 +1,5 @@
+# Adding custom input components
+
 You may find yourself wanting to add a custom component to the normally generated set of tags that simple_form creates for each input.
 
 In my case I wanted to show a preview of an uploaded file below the file input. This would show when editing a record with an existing file, or when an error has occured with another part of the form when adding a new record but where a file has been uploaded against that record successfully. _See: [carrierwave](https://github.com/jnicklas/carrierwave) allows you to keep the file in a temporary cache in case of form validation problems on other fields._
@@ -52,28 +54,28 @@ The next step is to require a file that we're going to store in your `/lib` fold
     SimpleForm.setup do |config|
       config.components = [ :placeholder, :label, :hint, :input, :preview, :error ]
     end
-    
+
     require 'simple_form/preview_component.rb'
 ```
 
 Ok now simply make a folder in your `/lib` folder called **simple_form** and make a new file in there called **preview_component.rb**. Here is the contents of my preview_component.rb file:
 
 ```ruby
-    module SimpleForm 
-      module Components 
-        module Preview 
-          def preview 
+    module SimpleForm
+      module Components
+        module Preview
+          def preview
             if input_type == :file
               template.image_tag(object.send("#{attribute_name}_url"), :class => 'file_preview') if object.send("#{attribute_name}?")
             end
-          end 
-        end 
-      end 
-      module Inputs 
-        class Base 
-          include SimpleForm::Components::Preview 
-        end 
-      end 
+          end
+        end
+      end
+      module Inputs
+        class Base
+          include SimpleForm::Components::Preview
+        end
+      end
     end
 ```
 

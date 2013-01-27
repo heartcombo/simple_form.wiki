@@ -1,3 +1,5 @@
+# Custom Wrappers
+
 ## Inline Checkbox + Label inside of vertical form
 Currently you need a custom wrapper if you want to display the checkbox label beside the checkbox in a vertical form. Here is how you do it:
 

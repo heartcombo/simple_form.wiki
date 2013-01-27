@@ -1,3 +1,5 @@
+# Upgrading to SimpleForm 2.0
+
 _If you are seeing this page, it is likely that you are updating a Rails application to SimpleForm 2.0. But don't fear, upgrading takes just a couple minutes. In this page, we will detail the three areas you will need to change in order to be SimpleForm 2.0 ready._
 
 **Make sure to checkout the [CHANGELOG](https://github.com/plataformatec/simple_form/blob/master/CHANGELOG.md) for more info on new available configs and other deprecations and bug fixes.**
@@ -131,7 +133,7 @@ The new syntax also allows custom wrappers:
     end
 ```
 
-You may optionally give a name to the custom wrappers: 
+You may optionally give a name to the custom wrappers:
 
 ```ruby
     config.wrappers do |b|

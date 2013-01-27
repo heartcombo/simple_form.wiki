@@ -1,6 +1,8 @@
+# Create a fake input that does not read attributes
+
 ### Purpose
-Sometimes I just need a custom input for extra params  
-But all the existing inputs read from object's attributes  
+Sometimes I just need a custom input for extra params
+But all the existing inputs read from object's attributes
 
 ***
 
@@ -18,4 +20,5 @@ end
 ***
 
 ### Custom Input for Display
-[Another Page](https://github.com/plataformatec/simple_form/wiki/Create-an-%22input%22-just-for-displaying-attribute-value)
+
+[[Create an "input" just for displaying attribute value]].

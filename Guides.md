@@ -18,6 +18,7 @@ usage for SimpleForm.
 * [[Simple Form with Devise]]
 * [[Twitter Bootstrap integration]]
 * [[Twitter Bootstrap v2 and simple_form v2]]
+* [[Bootstrap component helpers]]
 * [[Upgrading to Simple Form 2.0]]
 * [[Use with ActiveModel compliant models]]
 * [[Zurb's Foundation integration]]

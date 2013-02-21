@@ -4,7 +4,7 @@
 
 You can invoke these with `f.input :password, icon: "icon-eye-open"`
 
-Add this to your initializer:
+Add this to your initializer (e.g. create a ``/config/initializers/simple_form_components.rb`` file):
 
 ```ruby
 module SimpleForm

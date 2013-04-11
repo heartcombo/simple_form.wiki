@@ -16,7 +16,9 @@ end
 ```ruby
 class MinimalFormBuilder < SimpleForm::FormBuilder
   def input(attribute_name, options = {}, &block)
-    options[:placeholder] = attribute_name.to_s.titleize if options[:placeholder].blank?
+    if options[:placeholder].nil?
+      options[:placeholder] ||= object.class.human_attribute_name(attribute_name) 
+    end
     options[:label] = false
 
     super

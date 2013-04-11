@@ -7,7 +7,7 @@ In my case I wanted to show a preview of an uploaded file below the file input. 
 ### SimpleForm 2.0
 First, create a subclass of `SimpleForm::Inputs::FileInput` under `app/inputs`:
 
-```
+```ruby
 # app/inputs/image_preview_input.rb
 class ImagePreviewInput < SimpleForm::Inputs::FileInput
   def input

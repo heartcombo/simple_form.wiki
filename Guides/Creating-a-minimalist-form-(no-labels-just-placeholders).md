@@ -19,7 +19,7 @@ class MinimalFormBuilder < SimpleForm::FormBuilder
     if options[:placeholder].nil?
       options[:placeholder] ||= object.class.human_attribute_name(attribute_name) 
     end
-    options[:label] = false
+    options[:label] = false if options[:label].nil?
 
     super
   end

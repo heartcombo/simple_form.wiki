@@ -5,10 +5,11 @@ Creating a minimalist form, that is a form without labels where the placeholder 
 `app/helpers/minimal_form_helper.rb`
 ```ruby
 require "minimal_form_builder"
-
-def minimal_form_for(object, *args, &block)
-  options = args.extract_options!
-  simple_form_for(object, *(args << options.merge(:builder => MinimalFormBuilder)), &block)
+module MinimalFormHelper
+  def minimal_form_for(object, *args, &block)
+    options = args.extract_options!
+    simple_form_for(object, *(args << options.merge(:builder => MinimalFormBuilder)), &block)
+  end
 end
 ```
 

@@ -33,7 +33,7 @@ With these models, we can use simple_form to update the machine and its associat
 
 ```erb
     <%= simple_form_for @machine do |m| %>
-      <%= m.simple_fields_for :parts do |p| %>
+      <%= simple_fields_for :parts do |p| %>
         <%= p.input :name %>
       <% end %>
     <% end %>

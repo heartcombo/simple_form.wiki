@@ -21,7 +21,7 @@ In the view use it like:
 ```
 = f.input :remember_me, :wrapper => :inline_checkbox
 ```
-Here is what it looks like:
+Here is what it looks like:<br/>
 ![Inline Checkbox](http://s12.postimage.org/9jxo4dj7h/inline_checkbox.png)
 
 ----

@@ -75,7 +75,7 @@ SimpleForm::Inputs::Base.send(:include, SimpleForm::Components::Numbers)
 Add a new wrapper to the config/initializers/simple_form.rb file
 
 ```ruby
-  config.wrappers :my_wrapper, :tag => 'div', :class => 'row', :error_class => 'error' do |b|
+  config.wrappers :with_numbers, :tag => 'div', :class => 'row', :error_class => 'error' do |b|
     b.use :html5
     b.use :number, :wrap_with => { :tag => 'div', :class => 'span1 number'}
     b.wrapper :tag => 'div', :class => 'span8' do |ba|

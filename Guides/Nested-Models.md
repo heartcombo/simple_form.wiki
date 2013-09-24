@@ -39,7 +39,7 @@ With these models, we can use simple_form to update the machine and its associat
     <% end %>
 ```
 
-For 'new' action, build nested model from controller:
+For 'new' action, build the nested model from the controller:
 
 ```ruby
   def new

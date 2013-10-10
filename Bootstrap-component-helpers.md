@@ -1,5 +1,28 @@
 ## Here are some more simple examples of passing bootstrap options through simpleform inputs:
 
+For each of the helper's below you will need to add
+
+```ruby
+b.use component # component = :icon, :tooltip etc.
+```
+to config/initializer/simple_form_bootstrap.rb under the config.wrappers :boostrap section
+
+ex:
+
+```ruby
+config.wrappers :bootstrap, tag: 'div', class: 'control-group', error_class: 'error' do |b|
+    b.use :html5
+    b.use :placeholder
+    b.use :label
+    b.use :tooltip # enable the tooltip example from below.
+    b.wrapper tag: 'div', class: 'controls' do |ba|
+      ba.use :input
+      ba.use :error, wrap_with: { tag: 'span', class: 'help-inline' }
+      ba.use :hint,  wrap_with: { tag: 'p', class: 'help-block' }
+    end
+  end
+```
+
 ##### Input icons helper
 
 You can invoke these with `f.input :password, icon: "icon-eye-open"`
@@ -38,6 +61,7 @@ module SimpleForm
       def tooltip
         unless tooltip_text.nil?
           input_html_options[:rel] ||= 'tooltip'
+          input_html_options['data-toggle'] ||= 'tooltip'
           input_html_options['data-placement'] ||= tooltip_position
           input_html_options['data-trigger'] ||= 'focus'
           input_html_options['data-original-title'] ||= tooltip_text
@@ -59,6 +83,12 @@ module SimpleForm
 end
 
 SimpleForm::Inputs::Base.send(:include, SimpleForm::Components::Tooltips)
+```
+
+You will still need to initialize your controls with javascript:
+
+```javascript
+$('body').tooltip({ selector: "[data-toggle~='tooltip']"})
 ```
 
 #### Typeahead helper

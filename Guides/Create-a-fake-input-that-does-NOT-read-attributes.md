@@ -1,5 +1,3 @@
-# Create a fake input that does not read attributes
-
 ### Purpose
 Sometimes I just need a custom input for extra params
 But all the existing inputs read from object's attributes

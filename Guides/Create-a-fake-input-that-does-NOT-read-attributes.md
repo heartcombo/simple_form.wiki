@@ -15,6 +15,8 @@ class FakeInput < SimpleForm::Inputs::StringInput
 end
 ```
 
+Then you can do `<%= f.input :thing, as: :fake %>`
+
 ***
 
 ### Custom Input for Display

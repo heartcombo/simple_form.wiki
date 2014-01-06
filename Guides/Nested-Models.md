@@ -55,6 +55,16 @@ e.g. if `Machine has_one Color`, `accepts_nested_attributes_for` must be called 
 accepts_nested_attributes_for :color
 ```
 
+And in your Controller#new action, you should make a new instance for the :color attribute:
+
+```ruby
+  def new
+    @machine = Machine.new
+    @machine.color = Color.new
+  end
+```
+
+
 If you have non-ActiveRecord models, then refer to [[Use with ActiveModel compliant models]] page.
 
 ### Example for key-value associations

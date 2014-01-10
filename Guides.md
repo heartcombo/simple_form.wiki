@@ -6,6 +6,7 @@ usage for SimpleForm.
 * [[Adding custom components]]
 * [[Adding custom input components]]
 * [[Attributes filter]]
+* [[Contact Form using Mail_Form]]
 * [[Create a fake input that does NOT read attributes]]
 * [[Create an "input" just for displaying attribute value]]
 * [[Create an "input" just for displaying custom content (e.g. a link)]]

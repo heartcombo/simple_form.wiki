@@ -71,5 +71,5 @@ $(document).ready ->
 
 call on simple form input with 
 ```ruby
-as: :date_time_picker
+f.input :my_date, as: :date_time_picker
 ```

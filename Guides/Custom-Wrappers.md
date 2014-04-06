@@ -1,8 +1,16 @@
 # Custom Wrappers
 
 ## Inline Checkbox + Label inside of vertical form
-Currently you need a custom wrapper if you want to display the checkbox label beside the checkbox in a vertical form. Here is how you do it:
 
+You used to have to use a custom wrapper to display the checkbox label beside the checkbox in a vertical form. You can now (as of Dec 2012), declare label: false, and inline_label: true to achieve the same effect (thanks to [this helpful StackOverflow post](http://stackoverflow.com/questions/13656819/simple-form-w-bootsrap-check-box)).
+
+```ruby
+ <%= f.input :append, as: :boolean, inline_label: true, label: false %>
+```
+
+The section below is helpful for showing how to create a custom wrapper, so has been left as a good description of this.
+
+Here is how to do it as a custom wrapper.
 Add this to config/initializers/simple_form.rb
 
 ```ruby

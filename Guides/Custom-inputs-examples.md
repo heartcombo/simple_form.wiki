@@ -4,7 +4,7 @@
 
 In order to get an input with localized week days:
 
-```
+```ruby
 # app/inputs/wday_input.rb
 class WdayInput < SimpleForm::Inputs::Base
   def input
@@ -13,7 +13,7 @@ class WdayInput < SimpleForm::Inputs::Base
 end
 ```
 Then, use it in your form:
-```
+```ruby
 <%= timetable.input :wday, :as => :wday %>
 ```
 

@@ -16,7 +16,7 @@ But:
 
 ### Limitation
 Since simple form automatically switch to `BlockInput` when a block is given
-You need to capture the content you want to display first (`capture`/`content_for`/`provide`), then pass it into the options
+You need to capture the content you want to display first (`capture`/`content_for`/`provide`), then pass it into the options.
 
 ### Code
 ```ruby
@@ -46,9 +46,3 @@ end
     Change Password
 = f.input :password, as: :custom_content, content: yield(:change_password_link)
 ```
-
-### Please Improve The Code
-The code looks ugly but the generated markup looks fine
-I use it rarely so I don't care much
-If you can make the code look more beautuful please do update this page
-Thanks in advance! :)

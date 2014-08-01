@@ -53,7 +53,7 @@ module SimpleForm
     # Needs to be enabled in order to do automatic lookups
     module Numbers
       # Name of the component method
-      def number
+      def number(wrapper_options = nil)
         @number ||= begin
           options[:number].to_s.html_safe if options[:number].present?
         end

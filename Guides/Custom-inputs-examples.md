@@ -73,3 +73,31 @@ call on simple form input with
 ```ruby
 f.input :my_date, as: :date_time_picker
 ```
+
+## Between inputs
+
+This example uses [MetaSearch](https://github.com/activerecord-hackery/meta_search) which is now deprecated but still provides a good example of custom inputs. This input actually generates two input fields, one for the lower boundary (greater than or equal to) and one for the upper (less than or equal to). For example, searching for users between the ages of 21 and 30.
+
+```ruby
+# app/inputs/between_input.rb
+class BetweenInput < SimpleForm::Inputs::Base
+  def input
+    field1 = @builder.number_field(:"#{attribute_name}_gteq", input_html_options)
+    field2 = @builder.number_field(:"#{attribute_name}_lteq", input_html_options)
+
+    # Be aware for I18n: translate the "and" here
+    (field1 << @builder.label(:"#{attribute_name}_lteq", 'and', class: 'separator') << field2).html_safe
+  end
+
+  # Make the label be for the first of the two fields
+  def label_target
+    :"#{attribute_name}_gteq"
+  end
+end
+```
+
+```haml
+- # app/views/users/_search.html.haml
+= simple_form_for @user_search do |form|
+  = form.input :age, as: :between, label: "Age between"
+```

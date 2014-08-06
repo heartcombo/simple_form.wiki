@@ -36,26 +36,26 @@ usage for SimpleForm.
 
 ## Other Resources
 
-### Railscast 234 - SimpleForm
+#### Railscast 234 - SimpleForm
 
 * [Original version](http://railscasts.com/episodes/234-simple-form).
 * [Revised version (requires a Pro subscription)](http://railscasts.com/episodes/234-simple-form-revised).
 
-### Documentation and Discussions
+#### Documentation and Discussions
 
 * [A navigable version of the README](http://simple-form.plataformatec.com.br/).
 * [Mailing list](https://groups.google.com/forum/?fromgroups#!forum/plataformatec-simpleform).
 * [Questions tagged with 'simple_form' on StackOverflow](http://stackoverflow.com/questions/tagged/simple_form).
 * [Source documentation](http://rubydoc.info/github/plataformatec/simple_form/master/frames).
 
-### Gems and sample applications
+#### Gems and sample applications
 
 * [nested_form](https://github.com/ryanb/nested_form), a Rails plugin to conveniently handle multiple
 models in a single form, which supports SimpleForm.
 * [SimpleForm and Twitter Bootstrap](https://github.com/rafaelfranca/simple_form-bootstrap), a sample
 application using SimpleForm 2 and Twitter Bootstrap.
 
-### Blog posts
+#### Blog posts
 
 * [Posts from the Plataformatec blog about simple_form](http://blog.plataformatec.com.br/tag/simple_form/).
 * [Posts from the Brainspec blog about simple_form](http://brainspec.com/blog/tag/simple-form/).
@@ -63,14 +63,14 @@ application using SimpleForm 2 and Twitter Bootstrap.
 
 ## FAQ
 
-### I have a question, how should I proceed?
+#### I have a question, how should I proceed?
 
 If you have any questions about SimpleForm, search the [Wiki](https://github.com/plataformatec/simple_form/wiki)
 or use the [Mailing List](groups.google.com/group/plataformatec-simpleform) or
 [Stack Overflow](http://stackoverflow.com/questions/tagged/simple_form).
 Do not post questions on the project Issue Tracker.
 
-### I believe I have found a bug.
+#### I believe I have found a bug.
 
 First of all, search through the Issue Tracker to see if your bug hasn't been fixed yet
 on the `master` branch. If not, do your best to supply a piece of code or a fresh
@@ -81,7 +81,7 @@ so the SimpleForm maintainers can work on it.
 If you find a security bug, **DO NOT** submit an issue here. Please send an e-mail
 to [developers@plataformatec.com.br](mailto:developers@plataformatec.com.br) instead.
 
-### Does SimpleForm works with ORM others than ActiveRecord?
+#### Does SimpleForm works with ORM others than ActiveRecord?
 
 SimpleForm is built on top of Rails FormBuilder, so it should work nicely with any
 library that implements the proper ActiveModel API required by ActionPack. But if
@@ -98,7 +98,7 @@ need to set options such as `:collection` and `:as`:
 <% end >
 ```
 
-### The page I was looking for on this wiki doesn't exist anymore.
+#### The page I was looking for on this wiki doesn't exist anymore.
 
 If you came from a broken link to this Wiki check the [[Guides]] page to see if
 the page you are looking for is there or see in the [Wiki History](https://github.com/plataformatec/simple_form/wiki/_history),

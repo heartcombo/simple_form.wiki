@@ -15,6 +15,7 @@ usage for SimpleForm.
 * [[Adding custom components]]
 * [[Adding custom input components]]
 * [[Attributes filter]]
+* [[Bootstrap component helpers]]
 * [[Contact Form using Mail_Form]]
 * [[Create a fake input that does NOT read attributes]]
 * [[Create an "input" just for displaying attribute value]]
@@ -28,7 +29,6 @@ usage for SimpleForm.
 * [[Simple Form with Devise]]
 * [[Twitter Bootstrap integration]]
 * [[Twitter Bootstrap v2 and simple_form v2]]
-* [[Bootstrap component helpers]]
 * [[Upgrading to Simple Form 2.0]]
 * [[Use with ActiveModel compliant models]]
 * [[Zurb's Foundation integration]]
@@ -38,15 +38,15 @@ usage for SimpleForm.
 
 #### Railscast 234 - SimpleForm
 
-* [Original version](http://railscasts.com/episodes/234-simple-form).
-* [Revised version (requires a Pro subscription)](http://railscasts.com/episodes/234-simple-form-revised).
+* [Original version](http://railscasts.com/episodes/234-simple-form)
+* [Revised version (requires a Pro subscription)](http://railscasts.com/episodes/234-simple-form-revised)
 
 #### Documentation and Discussions
 
-* [A navigable version of the README](http://simple-form.plataformatec.com.br/).
-* [Mailing list](https://groups.google.com/forum/?fromgroups#!forum/plataformatec-simpleform).
-* [Questions tagged with 'simple_form' on StackOverflow](http://stackoverflow.com/questions/tagged/simple_form).
-* [Source documentation](http://rubydoc.info/github/plataformatec/simple_form/master/frames).
+* [A navigable version of the README](http://simple-form.plataformatec.com.br/)
+* [Mailing list](https://groups.google.com/forum/?fromgroups#!forum/plataformatec-simpleform)
+* [Questions tagged with 'simple_form' on StackOverflow](http://stackoverflow.com/questions/tagged/simple_form)
+* [Source documentation](http://rubydoc.info/github/plataformatec/simple_form/master/frames)
 
 #### Gems and sample applications
 
@@ -57,17 +57,18 @@ application using SimpleForm 2 and Twitter Bootstrap.
 
 #### Blog posts
 
-* [Posts from the Plataformatec blog about simple_form](http://blog.plataformatec.com.br/tag/simple_form/).
-* [Posts from the Brainspec blog about simple_form](http://brainspec.com/blog/tag/simple-form/).
+* [Posts from the Plataformatec blog about simple_form](http://blog.plataformatec.com.br/tag/simple_form/)
+* [Posts from the Brainspec blog about simple_form](http://brainspec.com/blog/tag/simple-form/)
 
 
 ## FAQ
 
 #### I have a question, how should I proceed?
 
-If you have any questions about SimpleForm, search the [Wiki](https://github.com/plataformatec/simple_form/wiki)
-or use the [Mailing List](groups.google.com/group/plataformatec-simpleform) or
-[Stack Overflow](http://stackoverflow.com/questions/tagged/simple_form).
+If you have any questions about SimpleForm, 
+search the [Wiki](https://github.com/plataformatec/simple_form/wiki), 
+use the [Mailing List](groups.google.com/group/plataformatec-simpleform),
+or [Stack Overflow](http://stackoverflow.com/questions/tagged/simple_form).
 Do not post questions on the project Issue Tracker.
 
 #### I believe I have found a bug.
@@ -100,8 +101,6 @@ need to set options such as `:collection` and `:as`:
 
 #### The page I was looking for on this wiki doesn't exist anymore.
 
-If you came from a broken link to this Wiki check the [[Guides]] page to see if
-the page you are looking for is there or see in the [Wiki History](https://github.com/plataformatec/simple_form/wiki/_history),
-what might have happened to it. We are sorry that something might have gone missing
-or it was moved somewhere else, but help us maintain the necessary content up and
-running here.
+If you encounter a broken link in this Wiki, check the **Guides** to see if
+the page you are looking for is still listed somewhere or review the [Wiki History](https://github.com/plataformatec/simple_form/wiki/_history)
+ to figure out what might have happened to the page.

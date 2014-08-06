@@ -1,4 +1,1 @@
 * [[Home]]
-* [[FAQ]]
-* [[Resources]]
-* [[Guides]]

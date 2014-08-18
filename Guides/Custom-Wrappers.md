@@ -16,7 +16,6 @@ Add this to config/initializers/simple_form.rb
 ```ruby
 config.wrappers :inline_checkbox, :tag => 'div', :class => 'control-group', :error_class => 'error' do |b|
   b.use :html5
-  b.use :placeholder
   b.wrapper :tag => 'div', :class => 'controls' do |ba|
     ba.use :label_input, :wrap_with => { :class => 'checkbox inline' }
     ba.use :error, :wrap_with => { :tag => 'span', :class => 'help-inline' }
@@ -39,7 +38,6 @@ Using Twitter Bootstrap, I've had luck with the following:
 ```ruby
 config.wrappers :inline_checkbox, :tag => 'div', :class => 'control-group', :error_class => 'error' do |b|
   b.use :html5
-  b.use :placeholder
   b.wrapper :tag => 'div', :class => 'controls' do |ba|
     ba.wrapper :tag => 'label', :class => 'checkbox' do |bb|
       bb.use :input
@@ -58,7 +56,6 @@ end
   # config/initializers/simple_form.rb
   config.wrappers :inline_checkbox, :tag => 'div', :class => 'control-group', :error_class => 'error' do |b|
     b.use :html5
-    b.use :placeholder
     b.wrapper :tag => 'div', :class => 'controls' do |ba|
       ba.use :label_input, :wrap_with => { :class => 'checkbox inline' }
       ba.use :error, :wrap_with => { :tag => 'span', :class => 'help-inline' }

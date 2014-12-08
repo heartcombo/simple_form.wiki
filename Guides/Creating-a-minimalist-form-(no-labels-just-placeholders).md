@@ -1,6 +1,6 @@
 # Create a minimalist form
 
-Creating a minimalist form, that is a form without labels where the placeholder test contains the label text, is pretty straightforward.
+Creating a minimalist form, that is a form without labels where the placeholder text contains the label text, is pretty straightforward.
 
 `app/helpers/minimal_form_helper.rb`
 ```ruby

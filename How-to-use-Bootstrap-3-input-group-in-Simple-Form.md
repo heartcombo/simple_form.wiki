@@ -51,7 +51,7 @@ end
 </div>
 <!-- <%= render 'form' %> -->
  
-<%= simple_form_for(@sales_group, wrapper: :vertical_form,
+<%= simple_form_for(@sales_group, wrapper: :vertical_input_group,
         wrapper_mappings: {
           check_boxes: :horizontal_radio_and_checkboxes,
           radio_buttons: :horizontal_radio_and_checkboxes,
@@ -112,7 +112,7 @@ end
 </div>
  
 <%= simple_form_for(@sales_group, html: { class: 'form-horizontal' },
-        wrapper: :horizontal_form,
+        wrapper: :horizontal_input_group,
         wrapper_mappings: {
           check_boxes: :horizontal_radio_and_checkboxes,
           radio_buttons: :horizontal_radio_and_checkboxes,

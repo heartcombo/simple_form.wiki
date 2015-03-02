@@ -67,7 +67,7 @@ application using SimpleForm 2 and Twitter Bootstrap.
 
 If you have any questions about SimpleForm, 
 search the [Wiki](https://github.com/plataformatec/simple_form/wiki), 
-use the [Mailing List](groups.google.com/group/plataformatec-simpleform),
+use the [Mailing List](https://groups.google.com/forum/#!forum/plataformatec-simpleform),
 or [Stack Overflow](http://stackoverflow.com/questions/tagged/simple_form).
 Do not post questions on the project Issue Tracker.
 

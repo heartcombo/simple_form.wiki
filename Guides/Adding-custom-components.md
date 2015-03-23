@@ -14,7 +14,7 @@ The default components are:
 A custom component might be interesting for you if your views looks something like this:
 
 ```erb
-<%= simple_for_form @blog do |f| %>
+<%= simple_form_for @blog do |f| %>
   <div class="row">
     <div class="span1 number">
       1
@@ -37,7 +37,7 @@ A custom component might be interesting for you if your views looks something li
 A cleaner method to create your views would be
 
 ```erb
-<%= simple_for_form @blog, :wrapper => :with_numbers do |f| %>
+<%= simple_form_for @blog, :wrapper => :with_numbers do |f| %>
   <%= f.input :title, :number => 1 %>
   <%= f.input :body, :as => :text, :number => 2 %>
 <% end %>

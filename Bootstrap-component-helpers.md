@@ -16,6 +16,7 @@ config.wrappers :bootstrap, tag: 'div', class: 'control-group', error_class: 'er
     b.use :label
     b.use :tooltip # enable the tooltip example from below.
     b.wrapper tag: 'div', class: 'controls' do |ba|
+      ba.use :icon # enable the icon example from below
       ba.use :input
       ba.use :error, wrap_with: { tag: 'span', class: 'help-inline' }
       ba.use :hint,  wrap_with: { tag: 'p', class: 'help-block' }

@@ -10,7 +10,7 @@ First, create a subclass of `SimpleForm::Inputs::FileInput` under `app/inputs`:
 ```ruby
 # app/inputs/image_preview_input.rb
 class ImagePreviewInput < SimpleForm::Inputs::FileInput
-  def input
+  def input(wrapper_options = nil)
     # :preview_version is a custom attribute from :input_html hash, so you can pick custom sizes
     version = input_html_options.delete(:preview_version)
     out = ActiveSupport::SafeBuffer.new # the output buffer we're going to build

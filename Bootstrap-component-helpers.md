@@ -33,7 +33,7 @@ Add this to your initializer (e.g. create a ``/config/initializers/simple_form_c
 module SimpleForm
   module Components
     module Icons
-      def icon
+      def icon(wrapper_options = nil)
         return icon_class unless options[:icon].nil?
       end
 
@@ -58,7 +58,7 @@ Add this to your initializers:
 module SimpleForm
   module Components
     module Tooltips
-      def tooltip
+      def tooltip(wrapper_options = nil)
         unless tooltip_text.nil?
           input_html_options[:rel] ||= 'tooltip'
           input_html_options['data-toggle'] ||= 'tooltip'
@@ -101,7 +101,7 @@ Add this to your initializers:
 module SimpleForm
   module Components
     module Typeahead
-      def typeahead
+      def typeahead(wrapper_options = nil)
         unless typeahead_source.empty?
           input_html_options['data-provide'] ||= 'typeahead'
           input_html_options['data-items'] ||= 5

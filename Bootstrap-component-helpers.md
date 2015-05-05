@@ -72,7 +72,13 @@ module SimpleForm
 
       def tooltip_text
         tooltip = options[:tooltip]
-        tooltip.is_a?(String) ? tooltip : tooltip.is_a?(Array) ? tooltip[1] : nil
+        if tooltip.is_a?(String)
+          tooltip
+        elsif tooltip.is_a?(Array)
+          tooltip[1]
+        else
+          nil
+        end
       end
 
       def tooltip_position

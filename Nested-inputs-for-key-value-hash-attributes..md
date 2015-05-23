@@ -26,7 +26,7 @@ If this was a nested model we could have added out inputs by:
 end %>
 ```
 
-But the fails since our lowly hash does not respond to `model_name` which is part of [the
+But this fails since our lowly hash does not respond to `model_name` which is part of [the
 ActiveModel api](http://api.rubyonrails.org/classes/ActiveModel/Naming.html). 
 `cf :hash_tags` will also not work since our hash does not respond to `hash_tags`.
 

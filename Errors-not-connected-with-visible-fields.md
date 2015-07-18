@@ -1,6 +1,6 @@
 In order to render error messages which are not connected with any of the visible fields you can use:
 
-    = f.errors :field_name
+    = f.error :field_name
 
 Example, `order` needs at least one `item`
 

@@ -83,6 +83,6 @@ Ok now simply make a folder in your `/lib` folder called **simple_form** and mak
 
 In this file we're essentially opening `SimpleForm::Inputs::Base` and including `SimpleForm::Components::Preview`. This module contains a method **preview** that first checks if the input we're dealing with is a **file** input, and if so, adds the preview image.
 
-You have access to `template` which allows you to use view helpers, `object` which is the overall record object, and `attribute_name` which is the name of the attribute currently being dealt with. There are more variables and objects at your disposal, see: [`https://github.com/plataformatec/simple_form/blob/master/lib/simple_form/inputs/base.rb#L18`](https://github.com/plataformatec/simple_form/blob/master/lib/simple_form/inputs/base.rb#L18)
+You have access to `template` which allows you to use view helpers, `object` which is the overall record object, and `attribute_name` which is the name of the attribute currently being dealt with. There are more variables and objects at your disposal, see: [`https://github.com/plataformatec/simple_form/blob/master/lib/simple_form/inputs/base.rb#L29`](https://github.com/plataformatec/simple_form/blob/master/lib/simple_form/inputs/base.rb#L29)
 
 Many thanks to Carlos Antonio da Silva who provided me with most of this information to get me started.

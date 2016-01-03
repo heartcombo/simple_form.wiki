@@ -73,3 +73,27 @@ Since our Decorator delegates to the hash we can call [enumerable methods](http:
 	end
 end %>
 ```
+
+Solution 2:
+This solution, as proposed, works when you have a limited and known JSON objects.
+Create a Serializer like this:
+```Ruby
+# app/serializers/hash_serializer.rb
+class HashSerializer
+  def self.dump(hash)
+    hash.to_json
+  end
+
+  def self.load(hash)
+    (hash || {}).with_indifferent_access
+  end
+end
+```
+In order to access JSON object as symbols and add the following to the model:
+```Ruby
+class User < ActiveRecord::Base
+  serialize :preferences, HashSerializer
+  store_accessor :preferences, :blog, :github, :twitter
+end
+```
+It is now possible to directly access `preferences` objects like `blog` or `twitter`: `user.blog`, `user.twitter`, etc.

@@ -67,8 +67,8 @@ Since our Decorator delegates to the hash we can call [enumerable methods](http:
 <%= simple_form_for(@post) do |f|
 	f.input :title
 	f.simple_fields_for(custom_fields) do |field|
-		custom_fields.each do |key|
-			cf key
+		custom_fields.each do |key, value|
+			field.input key
 		end
 	end
 end %>

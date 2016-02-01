@@ -1,4 +1,4 @@
-In order to render error messages which are not connected with any of the visible fields you can use:
+In order to render error messages that are not connected with any of the visible fields you can use:
 
     = f.error :field_name
 

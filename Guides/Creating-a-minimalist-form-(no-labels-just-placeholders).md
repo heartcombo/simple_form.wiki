@@ -36,6 +36,6 @@ class MinimalFormBuilder < SimpleForm::FormBuilder
 end
 ```
 
-The instead of using `simple_form_for` in your views, simply use `minimal_form_for.`  That's it!
+Then, instead of using `simple_form_for` in your views, simply use `minimal_form_for.`  That's it!
 
 Minimal forms are great for mobile and clean interfaces.

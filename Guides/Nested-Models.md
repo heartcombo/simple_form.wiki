@@ -60,7 +60,7 @@ And in your Controller#new action, you should make a new instance for the :color
 ```ruby
   def new
     @machine = Machine.new
-    @machine.color = Color.new
+    @machine.build_color
   end
 ```
 

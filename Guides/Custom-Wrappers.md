@@ -74,3 +74,37 @@ end
   }
 }
 ```
+----
+## Zurb Foundation 6 for inline
+
+To make the inline input group labels
+watch: http://foundation.zurb.com/sites/docs/forms.html#inline-labels-and-buttons
+
+```ruby
+  # config/initializers/simple_form.rb
+  # you can add all other "use" in the config, this is just the main wrapper needed to make inline label inputs
+
+  config.wrappers :zurb_input, class: "input-group", error_class: :field_with_errors do |b|
+    b.use :html5
+    b.use :placeholder
+
+    b.use :label, class: "input-group-label"
+    b.use :input, class: "input-group-field"
+  end
+```
+
+In the view use it like:
+```
+= f.input :email, as: :email, label: "Email", wrapper: :zurb_input
+```
+
+Will render this:
+```
+<div class="input-group email required user_email">
+  <label class="email required input-group-label" for="user_email">
+    <abbr title="required">*</abbr> 
+    Email
+  </label>
+  <input class="string email required input-group-field" autofocus="autofocus" type="email" value="" name="user[email]" id="user_email">
+</div>
+```

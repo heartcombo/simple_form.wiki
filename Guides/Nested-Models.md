@@ -78,3 +78,25 @@ To fill the label of the value field with the key attribute and give it an ID so
       <% end %>
     <% end %>
 ```
+
+### Example for strong parameters
+If you need to get this working with Strong Parameters (http://edgeapi.rubyonrails.org/classes/ActionController/StrongParameters.html)
+
+```erb
+<%= simple_form_for @machine do |m| %>
+  <% @machine.parts.each do |part| %>
+    <%= field_set_tag 'Part' do %>
+      <%= f.simple_fields_for "parts_attributes[]", p do |pf| %>
+        <%= pf.input :name %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+```
+and in the controller
+
+```ruby
+def machine_params
+  params.require(:machine).permit(:parts_attributes => [:name])
+end
+```

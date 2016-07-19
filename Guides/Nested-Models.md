@@ -1,6 +1,6 @@
 # Nested Models
 
-Nested Models let you build forms that update an object and it's associated objects all in one shot.
+Nested Models let you build forms that update an object and its associated objects all in one shot.
 
 (note this is a work in progress!)
 

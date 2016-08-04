@@ -86,7 +86,7 @@ If you need to get this working with Strong Parameters (http://edgeapi.rubyonrai
 <%= simple_form_for @machine do |m| %>
   <% @machine.parts.each do |part| %>
     <%= field_set_tag 'Part' do %>
-      <%= f.simple_fields_for "parts_attributes[]", p do |pf| %>
+      <%= f.simple_fields_for "parts_attributes[]", part do |pf| %>
         <%= pf.input :name %>
       <% end %>
     <% end %>

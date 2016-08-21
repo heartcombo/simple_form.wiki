@@ -19,7 +19,7 @@ Let's take a simple example:
 
 ```ruby
     class Machine < ActiveRecord::Base
-      has_many :parts
+      has_many :parts , inverse_of: :machine
       accepts_nested_attributes_for :parts
     end
 

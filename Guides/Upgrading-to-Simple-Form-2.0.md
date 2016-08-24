@@ -227,10 +227,10 @@ By using optional (or setting them to false), a hint will only be generated when
 
 
 ***
-Community Member Addition:
+###Community Member Addition:
 
 I wanted to provide a very simple example of the how this be setup in your rails view. You would create this code in a partial _form.html and then render it into your views for New Post or Edit Post. This example is showing a blogs post form, that is using ckEditor for the body field. (ckeditor should be installed by Gemfile: gem 'ckeditor') Following the below example will allow for very simple form setup. When adding additional CSS, SCSS do so line by line refreshing he page as you to ensure you changes isn't breaking anything. Specifically trying to create some of these fields side by side (more then 1 form field on the same row) can be quite tricky depending on the field types there length and etc....
-`
+```
 <%= simple_form_for  @post, html: { class: 'form-horizontal' }, wrapper: :horizontal_form do |f| %>
 
   <div class="form-group">
@@ -246,4 +246,4 @@ I wanted to provide a very simple example of the how this be setup in your rails
   </div> 
 
 <% end %>
-`
+```

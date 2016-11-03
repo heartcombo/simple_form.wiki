@@ -42,7 +42,7 @@ Just pass an association_label option with the attribute you need to use. Like t
 ```ruby
 f.association :payoff_parameter, as: :display, association_label: 'name', label: false
 ```
-change the above code to:
+change the code above to:
 ```ruby
 template.label_tag(nil, label_content, label_html_options)
 ```

@@ -36,6 +36,30 @@ If you don't want label, use span instead:
 template.content_tag(:span, object.send(attribute_name))
 ```
 
+### Custom labels from association objects attributes
+
+Just pass an association_label option with the attribute you need to use. Like this:
+```ruby
+f.association :payoff_parameter, as: :display, association_label: 'name', label: false
+```
+change the above code to:
+```ruby
+template.label_tag(nil, label_content, label_html_options)
+```
+And add
+```ruby
+def label_content
+  attributes = []
+  attributes << reflection_or_attribute_name
+  attributes << options[:association_label] if options[:association_label]
+
+  attributes.inject(object) do |obj, attribute|
+    obj.public_send(attribute)
+  end
+end
+```
+
+
 ### Fake Input
 
 [[Create a fake input that does NOT read attributes]]

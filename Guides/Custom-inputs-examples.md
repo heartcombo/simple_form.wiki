@@ -96,8 +96,42 @@ class BetweenInput < SimpleForm::Inputs::Base
 end
 ```
 
+
 ```haml
 - # app/views/users/_search.html.haml
 = simple_form_for @user_search do |form|
   = form.input :age, as: :between, label: "Age between"
+```
+
+## Predefined collection
+
+Rather than using a select input and specifying the collection, a custom collection input type can bundle that collection and have the added benefit of including any associated input_html you care to use.
+
+```ruby
+class CustomCollectionInput < SimpleForm::Inputs::CollectionSelectInput
+  def input
+    collection = Collection::LIST
+
+    label_method = :to_s
+    value_method = :to_s
+
+    @builder.collection_select(
+      attribute_name, collection, value_method, label_method,
+      input_options, input_html_options
+    )
+  end
+
+  def input_html_classes
+    super.push('custom-css-class chosen-selector')
+  end
+
+end
+``` 
+
+Call in a form with
+
+```ruby
+
+  <%= f.input :column_name, as: :custom_collection %>
+
 ```

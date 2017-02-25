@@ -9,7 +9,7 @@ The [SimpleForm](https://github.com/plataformatec/simple_form)/[Plataformatec](h
 
 ## Guides
 
-Below there's several guides and tutorials created by the community showcasing customizations and configuration
+Below are several guides and tutorials created by the community showcasing customization and configuration
 usage for SimpleForm.
 
 * [[Adding custom components]]

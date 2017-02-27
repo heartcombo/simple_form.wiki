@@ -14,7 +14,7 @@ Here is how to do it as a custom wrapper.
 Add this to config/initializers/simple_form.rb
 
 ```ruby
-config.wrappers :inline_checkbox, :tag => 'div', :class => 'control-group', :error_class => 'error' do |b|
+config.wrappers :inline_checkbox, :tag => 'div', :class => 'control-group', :error_class => 'error' do |builder|
   b.use :html5
   b.wrapper :tag => 'div', :class => 'controls' do |ba|
     ba.use :label_input, :wrap_with => { :class => 'checkbox inline' }
@@ -23,6 +23,8 @@ config.wrappers :inline_checkbox, :tag => 'div', :class => 'control-group', :err
   end
 end
 ```
+
+The `wrapper` method yields an instance of `SimpleForm::Wrappers::Builder`.  The builder provides three methods: `use`, `optional` and `wrapper`.
 
 In the view use it like:
 ```

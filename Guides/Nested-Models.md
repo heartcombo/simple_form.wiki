@@ -83,7 +83,7 @@ To fill the label of the value field with the key attribute and give it an ID so
 If you need to get this working with Strong Parameters (http://edgeapi.rubyonrails.org/classes/ActionController/StrongParameters.html)
 
 ```erb
-<%= simple_form_for @machine do |m| %>
+<%= simple_form_for @machine do |f| %>
   <% @machine.parts.each do |part| %>
     <%= field_set_tag 'Part' do %>
       <%= f.simple_fields_for "parts_attributes[]", part do |pf| %>

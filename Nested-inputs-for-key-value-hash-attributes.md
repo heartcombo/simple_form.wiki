@@ -91,7 +91,7 @@ end
 ```
 In order to access JSON object as symbols and add the following to the model:
 ```Ruby
-class User < ActiveRecord::Base
+class Post < ActiveRecord::Base
   serialize :preferences, HashSerializer
   store_accessor :preferences, :blog, :github, :twitter
 end

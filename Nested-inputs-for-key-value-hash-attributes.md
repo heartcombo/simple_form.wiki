@@ -96,4 +96,4 @@ class Post < ActiveRecord::Base
   store_accessor :preferences, :blog, :github, :twitter
 end
 ```
-It is now possible to directly access `preferences` objects like `blog` or `twitter`: `user.blog`, `user.twitter`, etc.
+It is now possible to directly access `preferences` objects like `blog` or `twitter`: `post.blog`, `post.twitter`, etc.

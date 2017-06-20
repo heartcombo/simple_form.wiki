@@ -19,10 +19,10 @@ If this was a nested model we could have added out inputs by:
 
 ```ERB
 <%= simple_form_for(@post) do |f|
-	f.input :title
-	f.simple_fields_for(@post.custom_fields) do |cf|
-		cf :hash_tags
-	end
+  f.input :title
+  f.simple_fields_for(@post.custom_fields) do |cf|
+    cf :hash_tags
+  end
 end %>
 ```
 
@@ -65,12 +65,12 @@ Since our Decorator delegates to the hash we can call [enumerable methods](http:
 ```ERB
 <% custom_fields = CustomFieldsDecorator.new(@post.custom_fields) %>
 <%= simple_form_for(@post) do |f|
-	f.input :title
-	f.simple_fields_for(custom_fields) do |field|
-		custom_fields.each do |key, value|
-			field.input key
-		end
-	end
+  f.input :title
+  f.simple_fields_for(custom_fields) do |field|
+    custom_fields.each do |key, value|
+      field.input key
+    end
+  end
 end %>
 ```
 

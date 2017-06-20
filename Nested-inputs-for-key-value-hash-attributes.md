@@ -45,7 +45,7 @@ class CustomFieldsDecorator
     @object = hash.symbolize_keys
   end
 
-	# Delegates to the wrapped object
+  # Delegates to the wrapped object
   def method_missing(method, *args, &block)
     if @object.key? method
        @object[method]

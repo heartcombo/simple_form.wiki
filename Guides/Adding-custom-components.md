@@ -11,7 +11,7 @@ The default components are:
 :error         # The error for the input
 ```
 
-A custom component might be interesting for you if your views looks something like this:
+A custom component might be interesting for you if your views look something like this:
 
 ```erb
 <%= simple_form_for @blog do |f| %>

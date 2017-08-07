@@ -38,8 +38,7 @@ usage for SimpleForm.
 
 #### Railscast 234 - SimpleForm
 
-* [Original version](http://railscasts.com/episodes/234-simple-form)
-* [Revised version (requires a Pro subscription)](http://railscasts.com/episodes/234-simple-form-revised)
+* [Revised version](http://railscasts.com/episodes/234-simple-form-revised)
 
 #### Documentation and Discussions
 

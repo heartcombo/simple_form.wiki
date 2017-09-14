@@ -97,6 +97,6 @@ and in the controller
 
 ```ruby
 def machine_params
-  params.require(:machine).permit(:parts_attributes => [:name])
+  params.require(:machine).permit(parts_attributes: [:name])
 end
 ```

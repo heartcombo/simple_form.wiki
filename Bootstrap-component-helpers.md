@@ -5,7 +5,7 @@ For each of the helper's below you will need to add
 ```ruby
 b.use component # component = :icon, :tooltip etc.
 ```
-to config/initializer/simple_form_bootstrap.rb under the config.wrappers :boostrap section
+to config/initializer/simple_form_bootstrap.rb under the config.wrappers :bootstrap section
 
 ex:
 

@@ -97,3 +97,18 @@ class Post < ActiveRecord::Base
 end
 ```
 It is now possible to directly access `preferences` objects like `blog` or `twitter`: `post.blog`, `post.twitter`, etc.
+
+
+Solution 3:
+
+It is something that sits between #1 and #2. Basically, it uses OpenStruct in the view and works well with known keys.
+
+```ERB
+<%= simple_form_for(@post) do |f|
+  f.input :title
+  f.simple_fields_for :custom_fields, OpenStruct.new(@post.custom_fields) do |field|
+    field.input :twitter
+    field.input :github
+  end
+end %>
+```

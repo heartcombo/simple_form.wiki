@@ -32,6 +32,7 @@ usage for SimpleForm.
 * [[Upgrading to Simple Form 2.0]]
 * [[Use with ActiveModel compliant models]]
 * [[Zurb's Foundation integration]]
+* [Bulma Integration](Bulma-integration)
 
 
 ## Other Resources

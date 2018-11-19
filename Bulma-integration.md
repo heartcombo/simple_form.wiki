@@ -72,3 +72,17 @@ SimpleForm.setup do |config|
 
 end
 ```
+
+# Step 2
+Currently Im rendering my forms like so:
+
+```
+= simple_form_for @organisation, wrapper: :default, defaults: { wrapper: false } do |f|
+
+  = f.input :email,
+            :placeholder      => 'Emai',
+            :input_html       => { value: current_organisation.email },
+            :label            => false
+  = f.button    :submit, "Save »",
+                :class => 'button is-primary is-pulled-right'
+```

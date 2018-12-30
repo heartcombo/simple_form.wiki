@@ -47,3 +47,13 @@ end
 Then, instead of using `simple_form_for` in your views, simply use `minimal_form_for.`  That's it!
 
 Minimal forms are great for mobile and clean interfaces.
+
+**Important:** Note that this solution uses `human_attribute_name`. This means that the translations for your placeholders should not be placed under `placeholders` in the YAML file but under the model attribute keys:
+
+```
+fr:
+  activerecord:
+    attributes:
+      article:
+        title: Titre
+```

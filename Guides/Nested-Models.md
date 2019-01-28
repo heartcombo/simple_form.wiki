@@ -82,7 +82,7 @@ To fill the label of the value field with the key attribute and give it an ID so
 
 If you need to get this working with [Strong Parameters](http://edgeapi.rubyonrails.org/classes/ActionController/StrongParameters.html)
 
-Add the nested attributes in the form of [ATTRIBUTE IN PLURAL]_[ATTRIBUTES WORD]: [LIST OF SYMBOL ATTRIBUTES]. For the machines example would be: `parts_attributes: [:id, :name]`
+Add the nested many-to-many attributes in the form of [ATTRIBUTE IN PLURAL]_[ATTRIBUTES WORD]: [LIST OF SYMBOL ATTRIBUTES]. For the machines example would be: `parts_attributes: [:id, :name]`
 
 ```ruby
 class MachinesController < ApplicationController
@@ -94,6 +94,7 @@ class MachinesController < ApplicationController
   end
 end
 ```
+For one-to-one relationships, use the singular form: `image_attributes`.
 
 Do the normal thing in the view with `simple_fields_for`:
 

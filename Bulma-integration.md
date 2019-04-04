@@ -86,3 +86,19 @@ Currently Im rendering my forms like so:
   = f.button    :submit, "Save »",
                 :class => 'button is-primary is-pulled-right'
 ```
+
+# Custom wrappers
+## Wrapper for inline input
+```ruby
+config.wrappers :inline_input, tag: "div", class: "field is-horizontal" do |b|
+  b.wrapper :label, tag: "div", class: "field-label is-normal" do |bl|
+    bl.optional :label, class: "label"
+  end
+  b.wrapper :input, tag: "div", class: "field-body" do |bi|
+    bi.wrapper :input, tag: "div", class: "field" do |bf|
+      bf.use :input, class: "input"
+      bf.optional :hint, wrap_with: {tag: "p", class: "help"}
+    end
+  end
+end
+```

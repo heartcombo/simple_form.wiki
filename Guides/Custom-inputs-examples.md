@@ -7,7 +7,7 @@ In order to get an input with localized week days:
 ```ruby
 # app/inputs/wday_input.rb
 class WdayInput < SimpleForm::Inputs::Base
-  def input
+  def input(wrapper_options)
     @builder.select(attribute_name, I18n.t(:"date.day_names").each_with_index.to_a)
   end
 end
@@ -22,7 +22,7 @@ Then, use it in your form:
 ```ruby
 ## app/inputs/date_time_picker_input.rb
 class DateTimePickerInput < SimpleForm::Inputs::Base
-  def input
+  def input(wrapper_options)
     template.content_tag(:div, class: 'input-group date form_datetime') do
       template.concat @builder.text_field(attribute_name, input_html_options)
       template.concat span_remove
@@ -81,7 +81,7 @@ This example uses [MetaSearch](https://github.com/activerecord-hackery/meta_sear
 ```ruby
 # app/inputs/between_input.rb
 class BetweenInput < SimpleForm::Inputs::Base
-  def input
+  def input(wrapper_options)
     field1 = @builder.number_field(:"#{attribute_name}_gteq", input_html_options)
     field2 = @builder.number_field(:"#{attribute_name}_lteq", input_html_options)
 
@@ -109,7 +109,7 @@ Rather than using a select input and specifying the collection, a custom collect
 
 ```ruby
 class CustomCollectionInput < SimpleForm::Inputs::CollectionSelectInput
-  def input
+  def input(wrapper_options)
     collection = Collection::LIST
 
     label_method = :to_s

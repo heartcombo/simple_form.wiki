@@ -4,7 +4,7 @@
 
 Use the simpleform bootstrap generator
 
-````
+```
 rails generate simple_form:install --bootstrap
 ```
 

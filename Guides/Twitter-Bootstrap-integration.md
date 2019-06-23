@@ -1,5 +1,13 @@
 # Twitter Bootstrap integration
 
+# SimpleForm 2.0
+
+Use the simpleform bootstrap generator
+
+````
+rails generate simple_form:install --bootstrap
+```
+
 ## Disclaimer - SimpleForm 2.0
 
 We are working on the Twitter Bootstrap integration on the master branch. You can see an example application here: [https://github.com/rafaelfranca/simple_form-bootstrap](https://github.com/rafaelfranca/simple_form-bootstrap)

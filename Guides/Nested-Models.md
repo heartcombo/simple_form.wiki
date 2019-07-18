@@ -78,7 +78,7 @@ To fill the label of the value field with the key attribute and give it an ID so
 <% end %>
 ```
 
-### Example for Rails 4 Strong Prameters
+### Example for Rails 4 Strong Parameters
 
 If you need to get this working with [Strong Parameters](http://edgeapi.rubyonrails.org/classes/ActionController/StrongParameters.html)
 

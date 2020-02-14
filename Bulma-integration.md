@@ -1,12 +1,12 @@
 
 A work in progress for Bulma integration. 
-This works as a basic, any improvements would be higly appreciated. 
+This works as a basic, any improvements would be highly appreciated. 
 
 Currently these things won't work and I think i have a bit of a hacky implementation, but its a start:
 
 * booleans
 * attributes for associated models with fields_for won't work
-* Im unable to generate html for input checkboxes like in the commented section.
+* I'm unable to generate html for input checkboxes like in the commented section.
 
 
 # Step 1
@@ -91,3 +91,9 @@ config.wrappers :inline_input, tag: "div", class: "field is-horizontal" do |b|
   end
 end
 ```
+
+# Alternative Implementation
+
+I'm currently using a combination of SimpleForm configuration and a touch of custom SCSS to integrate a Rails project with Bulma. This is working for me for textboxes, selects, and a few other things but there are plenty of bits I haven't even looked at. Anyhow, gist is at https://gist.github.com/ffmike/9b981577dcdcf93b6c87393dc9933c10
+
+Perhaps if those of us interested in the combination of Bulma & SimpleForm integration continue to push this forward we can get to a point where this wiki page is updated with a unified approach.

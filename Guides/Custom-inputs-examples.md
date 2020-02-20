@@ -135,3 +135,16 @@ Call in a form with
   <%= f.input :column_name, as: :custom_collection %>
 
 ```
+
+## Custom CollectionRadioButtonsInput or CollectionCheckBoxesInput
+When inheriting from these classes you need to override `input_type` so the builder can find the correct input method. Otherwise you will see an error similar to: `undefined method 'collection_custom_checkboxes' for #<#SimpleForm::FormBuilder>`
+
+```ruby
+class CustomCheckboxesInput < SimpleForm::Inputs::CollectionCheckBoxesInput
+  # simple_form looks for the method "collection_#{input_type}" on the form,
+  # can be either check_boxes or radio_buttons
+  def input_type
+    'check_boxes'
+  end
+end
+```

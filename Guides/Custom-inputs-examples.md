@@ -74,6 +74,94 @@ call on simple form input with
 f.input :my_date, as: :date_time_picker
 ```
 
+## Text Array Input
+Input that submits an array of strings. Starts with one blank input and clones it when the Add button is clicked. Remove button is hidden with JS if it is the only entry.
+
+```ruby
+# app/inputs/array_input.rb
+class ArrayInput < SimpleForm::Inputs::StringInput
+  def input(wrapper_options = nil)
+    input_html_options[:type] ||= input_type
+    existing_values = object.public_send(attribute_name)
+    existing_values.push(nil) if existing_values.blank?
+
+    template.content_tag(:div, class: 'text-array', id: "#{object_name}_#{attribute_name}") do
+      Array(existing_values).map do |array_el|
+        template.concat build_row(array_el)
+      end
+
+      template.concat add_button
+    end
+  end
+
+  def input_type
+    :text
+  end
+
+  private
+
+  def build_row(val)
+    template.content_tag(:div, class: 'text-array__row') do
+      template.concat @builder.text_field(nil,
+        input_html_options.merge(value: val, name: "#{object_name}[#{attribute_name}][]"))
+      template.concat remove_button
+    end
+  end
+
+  def add_button
+    '<button class="text-array__add" href="#">Add</button>'.html_safe
+  end
+
+  def remove_button
+    '<button class="text-array__remove" href="#">Remove</button>'.html_safe
+  end
+end
+```
+
+Add coffeescript for the buttons:
+```coffee
+$(document).ready ->
+  addRow = (ev) ->
+    ev.preventDefault()
+
+    $nearest_row = $(this).prev()
+    # Show remove button in case it was hidden
+    $nearest_row.find('.text-array__remove').show()
+
+    $new_row = $nearest_row.clone()
+    $new_row.find('input').val("")
+
+    # Need to set click handler on newly created button
+    $remove_button = $new_row.find('.text-array__remove')
+    $remove_button.click removeRow
+
+    $new_row.insertBefore(this)
+
+  removeRow = (ev) ->
+    ev.preventDefault()
+
+    this.parentElement.remove()
+    hideRemoveButton()
+
+  # Need to hide button so they can't remove the only row, otherwise there would be nothing to clone.
+  hideRemoveButton = ->
+    $('.text-array').each (i, el) ->
+      $rows = $(el).children('.text-array__row')
+      if $rows.length == 1
+        $rows.find('.text-array__remove').hide()
+
+  $('.text-array__add').click addRow
+  $('.text-array__remove').click removeRow
+  hideRemoveButton()
+```
+
+Make sure the controller params list it as an array:
+```ruby
+def user_params
+  params.require(:user).permit(:name, :age, { my_array: [] })
+end
+```
+
 ## Between inputs
 
 This example uses [MetaSearch](https://github.com/activerecord-hackery/meta_search) which is now deprecated but still provides a good example of custom inputs. This input actually generates two input fields, one for the lower boundary (greater than or equal to) and one for the upper (less than or equal to). For example, searching for users between the ages of 21 and 30.

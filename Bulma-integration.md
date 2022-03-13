@@ -94,6 +94,4 @@ end
 
 # Alternative Implementation
 
-I'm currently using a combination of SimpleForm configuration and a touch of custom SCSS to integrate a Rails project with Bulma. This is working for me for textboxes, selects, and a few other things but there are plenty of bits I haven't even looked at. Anyhow, gist is at https://gist.github.com/ffmike/9b981577dcdcf93b6c87393dc9933c10
-
-Perhaps if those of us interested in the combination of Bulma & SimpleForm integration continue to push this forward we can get to a point where this wiki page is updated with a unified approach.
+Take a look at https://gist.github.com/JuanVqz/f8b4941ba627341ae6d298f64e576869 for a more complete, drop in, solution

@@ -97,6 +97,7 @@ class Post < ActiveRecord::Base
 end
 ```
 It is now possible to directly access `preferences` objects like `blog` or `twitter`: `post.blog`, `post.twitter`, etc.
+
 PS: make sure you have `active_model_serializers` gem
 
 

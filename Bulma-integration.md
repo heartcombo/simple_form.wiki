@@ -94,4 +94,4 @@ end
 
 # Alternative Implementation
 
-Take a look at https://gist.github.com/JuanVqz/f8b4941ba627341ae6d298f64e576869 for a more complete, drop in, solution
+Take a look at [SimpleForm::Theme](https://github.com/JuanVqz/simple_form-theme) for a more complete, drop in, solution
